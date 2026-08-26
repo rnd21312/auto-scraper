@@ -1,0 +1,6 @@
+{
+  "name": "Auto Scrappers - Scrap Car Removal Toronto & GTA",
+  "description": "Professional scrap car removal, auto recycling, and instant cash for unwanted vehicles across Toronto and the Greater Toronto Area.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
