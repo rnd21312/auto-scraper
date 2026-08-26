@@ -229,9 +229,8 @@ onUnmounted(() => {
       :class="[{ 'header-island--light': reduceMotion() && isPastHero, 'header-cluster--separated': isSeparated }, isScrolled ? 'h-[50px] sm:h-[56px]' : 'h-[52px] sm:h-[58px]']"
     >
         <a href="#hero" class="header-section-island header-logo-island group flex h-full min-w-0 items-center gap-1 rounded-[18px] border px-1.5 backdrop-blur-xl sm:gap-3 sm:rounded-[20px] sm:px-3.5" aria-label="Auto Scrappers — Back to top" @click.prevent="scrollTo('hero')">
-          <div class="relative flex h-8 w-8 shrink-0 items-center justify-center sm:h-12 sm:w-12">
-            <span class="text-[15px] font-black tracking-[-.09em] text-[#A7D52C] sm:text-[18px]">A<span class="header-brand-primary">S</span></span>
-            <span class="absolute bottom-1 right-0 h-1.5 w-1.5 rounded-full bg-[#A7D52C] sm:bottom-2 sm:right-1" />
+          <div class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden sm:h-12 sm:w-12">
+            <img class="header-mark-image" src="/images/aa-auto-wreckers-logo.png" alt="" aria-hidden="true" />
           </div>
           <div class="min-w-0 leading-none">
             <div class="whitespace-nowrap"><span class="header-brand-primary text-[13px] font-black tracking-[-.045em] sm:text-[19px]">AUTO</span><span class="ml-0.5 text-[13px] font-black tracking-[-.045em] text-[#A7D52C] sm:ml-1 sm:text-[19px]">SCRAPPERS</span></div>
@@ -286,6 +285,13 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.as-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  background: transparent;
+}
+
 .header-cluster {
   --header-bg: rgba(4, 18, 24, .74);
   --header-border: rgba(255, 255, 255, .1);
@@ -328,6 +334,21 @@ onUnmounted(() => {
 .header-brand-primary, .header-nav-link, .header-phone-copy { color: var(--header-fg); }
 .header-muted { color: var(--header-muted); }
 .header-menu-toggle { color: var(--header-fg); }
+.header-mark-image {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 76px;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  clip-path: inset(0 0 35% 0);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .24));
+}
+
+@media (min-width: 640px) {
+  .header-mark-image { width: 112px; }
+}
 
 @media (max-width: 1023px) {
   .header-actions-island { display: none; }
