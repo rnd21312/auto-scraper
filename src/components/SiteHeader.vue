@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref } from 'vue';
-import { ArrowRight, ChevronDown, Clock3, MapPin, Menu, Phone, PhoneCall, Sparkles, X } from '@lucide/vue';
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { ArrowRight, ChevronDown, Menu, Phone, PhoneCall, X } from '@lucide/vue';
 import { animate, stagger } from 'motion';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { siteConfig } from '../config/siteConfig';
 
 const emit = defineEmits<{ 'open-quote': [] }>();
 const router = useRouter();
+const route = useRoute();
 const headerRoot = ref<HTMLElement>();
-const island = ref<HTMLElement>();
 const mobilePanel = ref<HTMLElement>();
 const isScrolled = ref(false);
 const isPastHero = ref(false);
-const isSeparated = ref(false);
 const mobileOpen = ref(false);
 const areasOpen = ref(false);
 const mobileAreasOpen = ref(false);
 let motionControls: Array<{ stop: () => void }> = [];
-let morphControls: Array<{ stop: () => void }> = [];
 
 const navItems = [
   ['/', 'Home'],
@@ -27,12 +25,6 @@ const navItems = [
 ] as const;
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function scrollTo(id: string) {
-  mobileOpen.value = false;
-  areasOpen.value = false;
-  document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
-}
 
 function goTo(path: string) {
   mobileOpen.value = false;
@@ -47,141 +39,25 @@ async function goToHomeSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
 
+/**
+ * Over the hero the bar is one transparent row. Once it sticks it splits into three
+ * islands, and past the hero it swaps to the light treatment.
+ *
+ * The hero height is measured on mount, resize and route change so the scroll handler
+ * only compares two numbers — no layout read on the scroll path.
+ */
+let heroThreshold = 0;
+
+function measureHero() {
+  const hero = document.getElementById('hero') ?? document.querySelector<HTMLElement>('main section');
+  heroThreshold = (hero?.offsetHeight ?? window.innerHeight) * 0.72;
+  handleScroll();
+}
+
 function handleScroll() {
-  if (window.scrollY <= 2) joinHeaderIslands();
-  else if (window.scrollY > 6) separateHeaderIslands();
-
-  const next = window.scrollY > 24;
-  const hero = document.getElementById('hero');
-  const nextPastHero = window.scrollY > (hero?.offsetHeight ?? window.innerHeight) * 0.72;
-  if (nextPastHero !== isPastHero.value) {
-    isPastHero.value = nextPastHero;
-    if (!reduceMotion() && island.value) {
-      const light = {
-        '--header-bg': 'rgba(255, 255, 255, .94)',
-        '--header-border': 'rgba(255, 255, 255, .78)',
-        '--header-fg': '#252B2D',
-        '--header-muted': '#606869',
-        '--header-shadow': '0 18px 55px rgba(37, 43, 45, .18)',
-      };
-      const dark = {
-        '--header-bg': 'rgba(24, 30, 31, .78)',
-        '--header-border': 'rgba(255, 255, 255, .1)',
-        '--header-fg': '#ffffff',
-        '--header-muted': 'rgba(255, 255, 255, .48)',
-        '--header-shadow': '0 18px 55px rgba(0, 0, 0, .12)',
-      };
-      motionControls.push(animate(island.value, nextPastHero ? light : dark, { duration: 0.58, ease: [0.16, 1, 0.3, 1] }));
-    }
-  }
-  if (next !== isScrolled.value) {
-    isScrolled.value = next;
-    if (!reduceMotion() && island.value) {
-      motionControls.push(animate(island.value, { y: next ? -3 : 0, scale: next ? 0.992 : 1 }, { duration: 0.42, ease: [0.16, 1, 0.3, 1] }));
-    }
-  }
-}
-
-function stopHeaderMorph() {
-  morphControls.forEach((control) => control.stop());
-  morphControls = [];
-}
-
-function clearHeaderMorphStyles(pieces: NodeListOf<HTMLElement>) {
-  if (!island.value) return;
-  ['background-color', 'border-color', 'box-shadow', 'border-radius'].forEach((property) => island.value!.style.removeProperty(property));
-  pieces.forEach((piece) => {
-    ['background-color', 'border-color', 'box-shadow', 'transform', 'filter'].forEach((property) => piece.style.removeProperty(property));
-  });
-}
-
-function handleWheelIntent(event: WheelEvent) {
-  if (event.deltaY > 0 && window.scrollY <= 8) separateHeaderIslands();
-  window.setTimeout(handleScroll, 120);
-}
-
-function separateHeaderIslands() {
-  if (!island.value || isSeparated.value) return;
-  stopHeaderMorph();
-  if (reduceMotion()) {
-    isSeparated.value = true;
-    return;
-  }
-
-  const pieces = island.value.querySelectorAll<HTMLElement>('.header-section-island');
-  const styles = getComputedStyle(island.value);
-  const pieceBackground = styles.getPropertyValue('--header-bg').trim();
-  const pieceBorder = styles.getPropertyValue('--header-border').trim();
-  const pieceShadow = styles.getPropertyValue('--header-shadow').trim();
-  const transparentBackground = isPastHero.value ? 'rgba(255, 255, 255, 0)' : 'rgba(4, 18, 24, 0)';
-  const transparentBorder = 'rgba(255, 255, 255, 0)';
-  isSeparated.value = true;
-  const islandControl = animate(island.value, {
-    backgroundColor: [pieceBackground, transparentBackground],
-    borderColor: [pieceBorder, transparentBorder],
-    boxShadow: [pieceShadow, '0 0 0 rgba(0, 0, 0, 0)'],
-    borderRadius: [22, 30],
-  }, { duration: 0.68, ease: [0.65, 0, 0.35, 1] });
-  motionControls.push(islandControl);
-  const piecesControl = animate(pieces, {
-    backgroundColor: [transparentBackground, pieceBackground],
-    borderColor: ['rgba(255, 255, 255, 0)', pieceBorder],
-    boxShadow: ['0 0 0 rgba(0, 0, 0, 0)', pieceShadow],
-    scaleX: [1.035, 0.985, 1],
-    scaleY: [0.92, 1.035, 1],
-  }, { duration: 0.82, delay: stagger(0.06, { startDelay: 0.1 }), ease: [0.16, 1, 0.3, 1] });
-  morphControls = [islandControl, piecesControl];
-  motionControls.push(piecesControl);
-  Promise.allSettled([islandControl.finished, piecesControl.finished]).then(() => {
-    if (!isSeparated.value) return;
-    clearHeaderMorphStyles(pieces);
-  });
-}
-
-function joinHeaderIslands() {
-  if (!island.value || !isSeparated.value) return;
-  const pieces = island.value.querySelectorAll<HTMLElement>('.header-section-island');
-  const styles = getComputedStyle(island.value);
-  const pieceBackground = styles.getPropertyValue('--header-bg').trim();
-  const pieceBorder = styles.getPropertyValue('--header-border').trim();
-  const pieceShadow = styles.getPropertyValue('--header-shadow').trim();
-  const transparentBackground = isPastHero.value ? 'rgba(255, 255, 255, 0)' : 'rgba(4, 18, 24, 0)';
-  stopHeaderMorph();
-
-  island.value.style.backgroundColor = transparentBackground;
-  island.value.style.borderColor = 'rgba(255, 255, 255, 0)';
-  island.value.style.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
-  pieces.forEach((piece) => {
-    piece.style.backgroundColor = pieceBackground;
-    piece.style.borderColor = pieceBorder;
-    piece.style.boxShadow = pieceShadow;
-  });
-  isSeparated.value = false;
-
-  if (reduceMotion()) {
-    clearHeaderMorphStyles(pieces);
-    return;
-  }
-
-  const islandControl = animate(island.value, {
-    backgroundColor: [transparentBackground, pieceBackground],
-    borderColor: ['rgba(255, 255, 255, 0)', pieceBorder],
-    boxShadow: ['0 0 0 rgba(0, 0, 0, 0)', pieceShadow],
-    borderRadius: [30, 20],
-  }, { duration: 0.7, ease: [0.65, 0, 0.35, 1] });
-  const piecesControl = animate(pieces, {
-    backgroundColor: [pieceBackground, transparentBackground],
-    borderColor: [pieceBorder, 'rgba(255, 255, 255, 0)'],
-    boxShadow: [pieceShadow, '0 0 0 rgba(0, 0, 0, 0)'],
-    scaleX: [1, 1.025, 0.99, 1],
-    scaleY: [1, 0.96, 1.025, 1],
-  }, { duration: 0.76, delay: stagger(0.045), ease: [0.16, 1, 0.3, 1] });
-  morphControls = [islandControl, piecesControl];
-  motionControls.push(islandControl, piecesControl);
-  Promise.allSettled([islandControl.finished, piecesControl.finished]).then(() => {
-    if (isSeparated.value) return;
-    clearHeaderMorphStyles(pieces);
-  });
+  const y = window.scrollY;
+  isScrolled.value = y > 12;
+  isPastHero.value = y > heroThreshold;
 }
 
 async function openAreas() {
@@ -189,12 +65,12 @@ async function openAreas() {
   if (reduceMotion()) return;
   await nextTick();
   const menu = headerRoot.value?.querySelector<HTMLElement>('.header-mega-menu');
-  if (menu) motionControls.push(animate(menu, { opacity: [0, 1], y: [12, 0], scale: [0.975, 1] }, { duration: 0.34, ease: [0.16, 1, 0.3, 1] }));
+  if (menu) motionControls.push(animate(menu, { opacity: [0, 1], y: [10, 0] }, { duration: 0.28, ease: [0.16, 1, 0.3, 1] }));
 }
 
 async function toggleMobile() {
   if (mobileOpen.value && mobilePanel.value && !reduceMotion()) {
-    const control = animate(mobilePanel.value, { opacity: 0, y: -10, scale: 0.98 }, { duration: 0.2, ease: 'easeIn' });
+    const control = animate(mobilePanel.value, { opacity: 0, y: -8 }, { duration: 0.18, ease: 'easeIn' });
     motionControls.push(control);
     await control.finished;
     mobileOpen.value = false;
@@ -204,96 +80,95 @@ async function toggleMobile() {
   if (!mobileOpen.value || reduceMotion()) return;
   await nextTick();
   const items = mobilePanel.value!.querySelectorAll<HTMLElement>('.header-mobile-item');
-  motionControls.push(animate(mobilePanel.value!, {
-    opacity: [0, 1], y: [-14, 0], scale: [0.975, 1],
-    clipPath: ['inset(0 0 100% 0 round 22px)', 'inset(0 0 0% 0 round 22px)'],
-  }, { duration: 0.42, ease: [0.16, 1, 0.3, 1] }));
-  motionControls.push(animate(items, { opacity: [0, 1], x: [-12, 0] }, { duration: 0.28, delay: stagger(0.035, { startDelay: 0.18 }), ease: [0.16, 1, 0.3, 1] }));
+  motionControls.push(animate(mobilePanel.value!, { opacity: [0, 1], y: [-10, 0] }, { duration: 0.3, ease: [0.16, 1, 0.3, 1] }));
+  motionControls.push(animate(items, { opacity: [0, 1], y: [-6, 0] }, { duration: 0.24, delay: stagger(0.03, { startDelay: 0.08 }), ease: [0.16, 1, 0.3, 1] }));
 }
 
 onMounted(() => {
-  handleScroll();
+  measureHero();
   window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('wheel', handleWheelIntent, { passive: true });
-  if (reduceMotion() || !headerRoot.value) return;
-  const pieces = headerRoot.value.querySelectorAll<HTMLElement>('.header-section-island');
-  const entrances = headerRoot.value.querySelectorAll<HTMLElement>('.header-entrance');
-  motionControls.push(animate(island.value!, { y: [-30, 0], opacity: [0, 1], scale: [0.985, 1] }, { duration: 0.8, ease: [0.16, 1, 0.3, 1] }));
-  motionControls.push(animate(pieces, { y: [-12, 0], opacity: [0, 1], scale: [0.96, 1] }, { duration: 0.5, delay: stagger(0.07, { startDelay: 0.3 }), ease: [0.16, 1, 0.3, 1] }));
-  motionControls.push(animate(entrances, { y: [-6, 0], opacity: [0, 1] }, { duration: 0.34, delay: stagger(0.035, { startDelay: 0.48 }), ease: [0.16, 1, 0.3, 1] }));
-  const phoneIcon = headerRoot.value.querySelector<HTMLElement>('.header-phone-icon');
-  if (phoneIcon) motionControls.push(animate(phoneIcon, { scale: [1, 1.16, 1], rotate: [0, -12, 12, 0] }, { duration: 0.72, delay: 2.8, repeat: Infinity, repeatDelay: 2.8, ease: 'easeInOut' }));
+  window.addEventListener('resize', measureHero, { passive: true });
+  // A backgrounded tab receives no scroll events, so re-sync when it comes back.
+  document.addEventListener('visibilitychange', measureHero);
+});
+
+// A new route swaps the hero, so the threshold has to be measured again.
+watch(() => route.path, async () => {
+  await nextTick();
+  measureHero();
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
-  window.removeEventListener('wheel', handleWheelIntent);
-  stopHeaderMorph();
+  window.removeEventListener('resize', measureHero);
+  document.removeEventListener('visibilitychange', measureHero);
   motionControls.forEach((control) => control.stop());
   motionControls = [];
 });
 </script>
 
 <template>
-  <header ref="headerRoot" class="as-header pointer-events-none sticky top-0 z-50 w-full px-3 pt-2 sm:px-5 sm:pt-3">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-5 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-[#A7D52C] focus:px-4 focus:py-2 focus:font-bold">Skip to main content</a>
-    <div
-      ref="island"
-      class="header-cluster site-container pointer-events-auto relative flex items-center justify-between gap-2 rounded-[22px] border backdrop-blur-xl transition-[height] duration-300 sm:gap-3"
-      :class="[{ 'header-island--light': reduceMotion() && isPastHero, 'header-cluster--separated': isSeparated }, isScrolled ? 'h-[50px] sm:h-[56px]' : 'h-[52px] sm:h-[58px]']"
-    >
-        <a href="/" class="header-section-island header-logo-island group flex h-full min-w-0 items-center gap-1 rounded-[18px] border px-1.5 backdrop-blur-xl sm:gap-3 sm:rounded-[20px] sm:px-3.5" aria-label="A&A Autowreckers & Metals — Home" @click.prevent="goTo('/')">
-          <div class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden sm:h-12 sm:w-12">
-            <img class="header-mark-image" src="/images/aa-auto-wreckers-logo.png" alt="" aria-hidden="true" />
-          </div>
-          <div class="min-w-0 leading-none">
-            <div class="whitespace-nowrap"><span class="header-brand-primary text-[13px] font-black tracking-[-.045em] sm:text-[19px]">A&A</span><span class="ml-0.5 text-[13px] font-black tracking-[-.045em] text-[#A7D52C] sm:ml-1 sm:text-[19px]">METALS</span></div>
-            <div class="header-muted mt-1.5 hidden items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[.16em] sm:flex"><span class="h-1.5 w-1.5 rounded-full bg-[#A7D52C]" />Barrie · Simcoe County</div>
-          </div>
-        </a>
+  <header ref="headerRoot" class="as-header" :class="[isPastHero && 'is-light', isScrolled && 'is-scrolled']">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-[#315E3D] focus:px-4 focus:py-2 focus:font-bold">Skip to main content</a>
 
-        <nav class="header-section-island header-nav-shell hidden h-full items-center gap-0.5 rounded-[20px] border p-1 backdrop-blur-xl xl:flex" aria-label="Primary navigation">
-          <button v-for="([path,label]) in navItems" :key="path" class="header-nav-link header-entrance cursor-pointer rounded-xl px-3 py-2.5 text-[13px] font-bold 2xl:px-4" @click="goTo(path)">{{ label }}</button>
-          <div class="header-entrance relative" @mouseenter="openAreas" @mouseleave="areasOpen = false">
-            <button id="nav-service-areas" class="header-nav-link flex cursor-pointer items-center rounded-xl px-3 py-2.5 text-[13px] font-bold 2xl:px-4" :aria-expanded="areasOpen" @click="goTo('/service-areas')">Areas <ChevronDown class="ml-1.5 h-3.5 w-3.5 transition-transform" :class="areasOpen && 'rotate-180'" /></button>
-            <div v-if="areasOpen" class="header-mega-menu absolute left-1/2 top-full mt-4 w-[690px] -translate-x-1/2 overflow-hidden rounded-[24px] border border-white/80 bg-white/[.97] p-2 shadow-[0_28px_80px_rgba(13,41,53,.24)] backdrop-blur-2xl">
-              <div class="flex items-center justify-between rounded-[18px] bg-[#0D2935] px-5 py-4 text-white">
-                <div><div class="mb-1 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#A7D52C]"><MapPin class="h-3.5 w-3.5" /> Simcoe County Coverage</div><h3 class="text-base font-extrabold">Pickup, bins and vehicle service by arrangement</h3></div>
-                <div class="rounded-xl border border-white/10 bg-white/[.07] px-3 py-2 text-xs font-bold text-[#A7D52C]"><Clock3 class="mr-1 inline h-3.5 w-3.5" /> Barrie yard</div>
-              </div>
-              <div class="grid grid-cols-3 gap-2 p-2">
-                <div v-for="region in siteConfig.serviceRegions.slice(0,3)" :key="region.regionName" class="rounded-2xl border border-[#0D2935]/[.07] bg-[#F7F8F4]/75 p-3.5">
-                  <h4 class="mb-2 text-xs font-extrabold">{{ region.regionName }}</h4>
-                  <button v-for="city in region.cities.slice(0,4)" :key="city.slug" class="block w-full cursor-pointer rounded-lg px-2 py-1.5 text-left text-[11px] font-semibold text-[#687277] hover:bg-white hover:text-[#759D16]" @click="goTo('/service-areas')">{{ city.name }}</button>
-                </div>
+    <div class="header-bar">
+      <a href="/" class="header-brand" aria-label="A&A Autowreckers &amp; Metals — Home" @click.prevent="goTo('/')">
+        <img class="header-mark" src="/brand/aa-icon.png" alt="" aria-hidden="true" />
+        <span class="header-wordmark">A&amp;A <em>Metals</em></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <button v-for="([path,label]) in navItems" :key="path" class="header-nav-link" @click="goTo(path)">{{ label }}</button>
+        <div class="header-areas" @mouseenter="openAreas" @mouseleave="areasOpen = false">
+          <button id="nav-service-areas" class="header-nav-link" :aria-expanded="areasOpen" @click="goTo('/service-areas')">
+            Areas <ChevronDown class="h-3.5 w-3.5 transition-transform" :class="areasOpen && 'rotate-180'" />
+          </button>
+          <div v-if="areasOpen" class="header-mega-menu">
+            <div class="header-mega-head">
+              <h3>Simcoe County coverage</h3>
+              <p>Pickup, bins and vehicle service by arrangement from the Barrie yard.</p>
+            </div>
+            <div class="header-mega-grid">
+              <div v-for="region in siteConfig.serviceRegions.slice(0,3)" :key="region.regionName">
+                <h4>{{ region.regionName }}</h4>
+                <button v-for="city in region.cities.slice(0,4)" :key="city.slug" @click="goTo('/service-areas')">{{ city.name }}</button>
               </div>
             </div>
           </div>
-          <button id="nav-contact" class="header-nav-link header-entrance cursor-pointer rounded-xl px-3 py-2.5 text-[13px] font-bold 2xl:px-4" @click="goTo('/contact')">Contact</button>
-        </nav>
-
-        <div class="header-section-island header-actions-island flex h-full shrink-0 items-center gap-1 rounded-[18px] border p-1 backdrop-blur-xl sm:gap-2 sm:rounded-[20px]">
-          <a id="header-phone-link" :href="`tel:${siteConfig.contact.phoneRaw}`" class="header-phone-link header-entrance group flex h-10 items-center px-1 lg:h-11 lg:px-3.5" :aria-label="`Call ${siteConfig.contact.phoneFormatted}`">
-            <span class="flex h-8 w-8 items-center justify-center text-[#A7D52C]"><PhoneCall class="header-phone-icon h-4 w-4" /></span>
-            <span class="header-phone-copy ml-2.5 hidden text-left lg:block"><span class="header-muted block text-[9px] font-extrabold uppercase tracking-[.14em]">Call the yard</span><span class="mt-1 block text-[13px] font-black">{{ siteConfig.contact.phoneFormatted }}</span></span>
-          </a>
-          <button id="header-quote-cta" class="header-entrance group flex h-10 cursor-pointer items-center rounded-[12px] bg-[#A7D52C] px-2.5 text-[10px] font-black text-[#071A22] shadow-lg hover:bg-[#B5E23D] sm:h-11 sm:rounded-[14px] sm:px-4 sm:text-[12px] lg:h-11 lg:px-5" @click="emit('open-quote')"><Sparkles class="mr-1 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" />REQUEST<span class="hidden sm:inline">&nbsp;SERVICE</span><ArrowRight class="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:ml-2 sm:h-4 sm:w-4" /></button>
         </div>
-        <button id="mobile-menu-toggle-btn" class="header-section-island header-menu-toggle flex h-full w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-[18px] border backdrop-blur-xl hover:text-[#A7D52C] sm:w-[58px] sm:rounded-[20px] xl:hidden" :aria-label="mobileOpen ? 'Close navigation menu' : 'Open navigation menu'" :aria-expanded="mobileOpen" @click="toggleMobile"><X v-if="mobileOpen" class="h-5 w-5" /><Menu v-else class="h-5 w-5" /></button>
+        <button id="nav-contact" class="header-nav-link" @click="goTo('/contact')">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <a id="header-phone-link" :href="`tel:${siteConfig.contact.phoneRaw}`" class="header-phone" :aria-label="`Call ${siteConfig.contact.phoneFormatted}`">
+          <PhoneCall class="h-4 w-4" />
+          <span>{{ siteConfig.contact.phoneFormatted }}</span>
+        </a>
+        <button id="header-quote-cta" class="header-cta" @click="emit('open-quote')">
+          Request service <ArrowRight class="h-4 w-4" />
+        </button>
+        <button
+          id="mobile-menu-toggle-btn"
+          class="header-menu-toggle"
+          :aria-label="mobileOpen ? 'Close navigation menu' : 'Open navigation menu'"
+          :aria-expanded="mobileOpen"
+          @click="toggleMobile"
+        ><X v-if="mobileOpen" class="h-5 w-5" /><Menu v-else class="h-5 w-5" /></button>
+      </div>
     </div>
 
-    <div v-if="mobileOpen" ref="mobilePanel" class="header-mobile-panel pointer-events-auto absolute left-3 right-3 top-full mt-2 max-h-[calc(100vh-92px)] overflow-y-auto rounded-[20px] border border-white/80 bg-white/[.98] p-2.5 shadow-[0_24px_70px_rgba(13,41,53,.25)] sm:left-5 sm:right-5 sm:rounded-[22px] sm:p-3 xl:hidden">
-      <div class="header-mobile-item grid grid-cols-2 gap-2">
-        <a :href="`tel:${siteConfig.contact.phoneRaw}`" class="flex min-h-11 items-center justify-center rounded-[13px] bg-[#0D2935] text-sm font-extrabold text-white"><Phone class="mr-2 h-4 w-4 text-[#A7D52C]" />Call now</a>
-        <button class="flex min-h-11 items-center justify-center rounded-[13px] bg-[#A7D52C] text-sm font-black text-[#0D2935]" @click="mobileOpen=false; emit('open-quote')"><Sparkles class="mr-2 h-4 w-4" />Request service</button>
+    <div v-if="mobileOpen" ref="mobilePanel" class="header-mobile-panel">
+      <div class="header-mobile-item header-mobile-actions">
+        <a :href="`tel:${siteConfig.contact.phoneRaw}`"><Phone class="h-4 w-4" />Call now</a>
+        <button class="is-primary" @click="mobileOpen=false; emit('open-quote')">Request service</button>
       </div>
-      <nav class="mt-3 grid gap-1" aria-label="Mobile navigation">
-        <button v-for="([path,label]) in navItems" :key="path" class="header-mobile-item flex min-h-11 items-center justify-between rounded-xl px-3.5 text-left text-sm font-bold hover:bg-[#EEF1EB]" @click="goTo(path)">{{ label }}<ArrowRight class="h-3.5 w-3.5 text-[#759D16]" /></button>
-        <button class="header-mobile-item flex min-h-11 items-center justify-between rounded-xl px-3.5 text-left text-sm font-bold hover:bg-[#EEF1EB]" @click="goToHomeSection('faq')">FAQ<ArrowRight class="h-3.5 w-3.5 text-[#759D16]" /></button>
-        <button class="header-mobile-item flex min-h-11 items-center justify-between rounded-xl px-3.5 text-left text-sm font-bold hover:bg-[#EEF1EB]" @click="goTo('/contact')">Contact<ArrowRight class="h-3.5 w-3.5 text-[#759D16]" /></button>
-        <div class="header-mobile-item border-y border-[#0D2935]/10 py-1.5">
-          <button class="flex min-h-11 w-full items-center justify-between rounded-xl px-3.5 text-sm font-bold hover:bg-[#EEF1EB]" @click="mobileAreasOpen = !mobileAreasOpen">Simcoe Service Areas<ChevronDown class="h-4 w-4 text-[#759D16]" :class="mobileAreasOpen && 'rotate-180'" /></button>
-          <div v-if="mobileAreasOpen" class="grid gap-2 px-2 pb-2 sm:grid-cols-2"><button v-for="region in siteConfig.serviceRegions" :key="region.regionName" class="rounded-xl bg-[#F7F8F4] px-3 py-2.5 text-left text-xs font-bold" @click="goTo('/service-areas')"><MapPin class="mr-1 inline h-3.5 w-3.5 text-[#759D16]" />{{ region.regionName }}</button></div>
+      <nav class="header-mobile-nav" aria-label="Mobile navigation">
+        <button v-for="([path,label]) in navItems" :key="path" class="header-mobile-item" @click="goTo(path)">{{ label }}<ArrowRight class="h-3.5 w-3.5" /></button>
+        <button class="header-mobile-item" @click="goToHomeSection('faq')">FAQ<ArrowRight class="h-3.5 w-3.5" /></button>
+        <button class="header-mobile-item" @click="goTo('/contact')">Contact<ArrowRight class="h-3.5 w-3.5" /></button>
+        <button class="header-mobile-item" @click="mobileAreasOpen = !mobileAreasOpen">Simcoe service areas<ChevronDown class="h-4 w-4" :class="mobileAreasOpen && 'rotate-180'" /></button>
+        <div v-if="mobileAreasOpen" class="header-mobile-areas">
+          <button v-for="region in siteConfig.serviceRegions" :key="region.regionName" @click="goTo('/service-areas')">{{ region.regionName }}</button>
         </div>
       </nav>
     </div>
@@ -303,100 +178,181 @@ onUnmounted(() => {
 <style scoped>
 .as-header {
   position: fixed;
+  z-index: 50;
   inset-inline: 0;
   top: 0;
+  --fg: #fff;
+  --island-bg: rgba(20, 26, 27, .82);
+  --island-border: rgba(255, 255, 255, .1);
+  --island-shadow: 0 14px 38px rgba(0, 0, 0, .28);
+}
+
+.as-header.is-light {
+  --fg: #202728;
+  --island-bg: rgba(255, 255, 255, .9);
+  --island-border: rgba(32, 39, 40, .08);
+  --island-shadow: 0 14px 38px rgba(32, 39, 40, .14);
+}
+
+.header-bar {
+  transform: none !important;
+  max-width: 1280px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+  color: var(--fg);
+}
+
+/*
+ * Over the hero the bar reads as one uncluttered row. Once it sticks, the three
+ * groups detach into their own floating islands — brand, navigation, actions.
+ */
+.header-brand,
+.header-nav,
+.header-actions {
+  border: 1px solid transparent;
+  border-radius: 16px;
   background: transparent;
+  transition: background-color .38s ease, border-color .38s ease, box-shadow .38s ease, padding .38s ease;
 }
 
-.header-cluster {
-  --header-bg: rgba(4, 18, 24, .74);
-  --header-border: rgba(255, 255, 255, .1);
-  --header-fg: #fff;
-  --header-muted: rgba(255, 255, 255, .48);
-  --header-surface: rgba(255, 255, 255, .07);
-  --header-surface-border: rgba(255, 255, 255, .11);
-  --header-phone-bg: rgba(255, 255, 255, .08);
-  --header-phone-border: rgba(255, 255, 255, .14);
-  --header-shadow: 0 18px 55px rgba(0, 0, 0, .12);
-  background-color: var(--header-bg);
-  border-color: var(--header-border);
-  box-shadow: var(--header-shadow);
-  will-change: background-color, border-color, box-shadow;
-  backdrop-filter: none !important;
+.as-header.is-scrolled .header-brand,
+.as-header.is-scrolled .header-nav,
+.as-header.is-scrolled .header-actions {
+  border-color: var(--island-border);
+  background: var(--island-bg);
+  box-shadow: var(--island-shadow);
+  backdrop-filter: blur(16px);
 }
 
-.header-section-island {
-  background-color: var(--header-bg);
-  border-color: var(--header-border);
-  box-shadow: var(--header-shadow);
-  will-change: transform, opacity;
-  backdrop-filter: none !important;
-}
+.as-header.is-scrolled .header-brand { padding: 7px 16px 7px 12px; }
+.as-header.is-scrolled .header-nav { padding: 5px 8px; }
+.as-header.is-scrolled .header-actions { padding: 5px; }
 
-.header-cluster:not(.header-cluster--separated) > .header-section-island {
-  background-color: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
+.header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 4px; }
+.header-mark { width: 34px; height: 34px; object-fit: contain; }
+.header-wordmark { font-size: 19px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+.header-wordmark em { font-style: normal; color: #a9b4ad; }
 
-.header-cluster--separated {
-  background-color: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
+.header-nav { display: none; align-items: center; gap: 2px; }
 
-.header-brand-primary, .header-nav-link, .header-phone-copy { color: var(--header-fg); }
-.header-muted { color: var(--header-muted); }
-.header-menu-toggle { color: var(--header-fg); }
-.header-mark-image {
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+  opacity: .82;
+  transition: opacity .2s, color .2s;
+}
+.header-nav-link:hover { opacity: 1; color: #315e3d; }
+
+.header-areas { position: relative; }
+
+.header-mega-menu {
   position: absolute;
   left: 50%;
-  top: 0;
-  width: 76px;
-  max-width: none;
-  height: auto;
+  top: calc(100% + 14px);
+  width: min(660px, 88vw);
   transform: translateX(-50%);
-  clip-path: inset(0 0 35% 0);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .24));
+  border-radius: 20px;
+  padding: 22px 24px 18px;
+  color: #202728;
+  background: #fff;
+  box-shadow: 0 28px 70px rgba(20, 27, 25, .2);
+}
+.header-mega-head h3 { font-size: 15px; font-weight: 800; }
+.header-mega-head p { margin-top: 5px; color: #606869; font-size: 12px; }
+.header-mega-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 24px; margin-top: 18px; }
+.header-mega-grid h4 { margin-bottom: 6px; font-size: 12px; font-weight: 800; }
+.header-mega-grid button { display: block; width: 100%; padding: 5px 0; color: #687277; font-size: 12px; text-align: left; }
+.header-mega-grid button:hover { color: #315e3d; }
+
+.header-actions { display: flex; align-items: center; gap: 6px; padding: 5px; }
+
+.header-phone {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 800;
+}
+.header-phone svg { color: #a9b4ad; }
+
+.header-cta {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  border-radius: 12px;
+  padding: 0 18px;
+  color: #fff;
+  background: #315e3d;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background .2s;
+}
+.header-cta:hover { background: #3a6b48; }
+
+@media (prefers-reduced-motion: reduce) {
+  .header-brand, .header-nav, .header-actions { transition: none; }
 }
 
-@media (min-width: 640px) {
-  .header-mark-image { width: 112px; }
+.header-menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; color: var(--fg); }
+
+.header-mobile-panel {
+  margin: 0 12px 12px;
+  border-radius: 18px;
+  padding: 12px;
+  color: #202728;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(20, 27, 25, .22);
 }
 
-@media (max-width: 1023px) {
-  .header-actions-island { display: none; }
+.header-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.header-mobile-actions a,
+.header-mobile-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
 }
-.header-phone-link { background-color: transparent; border-color: transparent; }
-.header-nav-link { transition: color .2s ease, background-color .2s ease; }
-.header-nav-link:hover { color: #A7D52C; background-color: rgba(167, 213, 44, .1); }
+.header-mobile-actions a { color: #202728; background: #eef1ef; }
+.header-mobile-actions a svg { color: #315e3d; }
+.header-mobile-actions .is-primary { color: #fff; background: #315e3d; }
 
-.header-island--light {
-  --header-bg: rgba(255, 255, 255, .94);
-  --header-border: rgba(255, 255, 255, .78);
-  --header-fg: #0D2935;
-  --header-muted: #687277;
-  --header-surface: rgba(247, 248, 244, .78);
-  --header-surface-border: rgba(13, 41, 53, .07);
-  --header-phone-bg: #fff;
-  --header-phone-border: rgba(13, 41, 53, .1);
-  --header-shadow: 0 18px 55px rgba(13, 41, 53, .18);
+.header-mobile-nav { display: grid; margin-top: 6px; }
+.header-mobile-nav .header-mobile-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding-inline: 4px;
+  color: #202728;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
 }
+.header-mobile-nav .header-mobile-item + .header-mobile-item { border-top: 1px solid rgba(32, 39, 40, .07); }
+.header-mobile-nav svg { color: #315e3d; }
+.header-mobile-areas { display: grid; gap: 2px; padding: 6px 4px 2px; }
+.header-mobile-areas button { padding: 8px 0; color: #687277; font-size: 13px; font-weight: 600; text-align: left; }
 
-@media (max-width: 374px) {
-  .header-logo-island {
-    padding-left: .4rem;
-    padding-right: .55rem;
-  }
-
-  .header-logo-island > div:last-child {
-    display: none;
-  }
-
-  .header-menu-toggle {
-    width: 2.875rem;
-  }
+@media (min-width: 1024px) {
+  .header-nav { display: flex; }
+  .header-phone, .header-cta { display: inline-flex; }
+  .header-menu-toggle { display: none; }
 }
 </style>

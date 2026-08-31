@@ -416,7 +416,7 @@ defineExpose({ play, replay });
 <template>
   <div ref="stage" class="hero-3d-stage relative h-full w-full" aria-label="Animated 3D tow truck">
     <div v-if="loading" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-      <div class="h-1 w-28 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-[#A7D52C] shadow-[0_0_12px_rgba(167,213,44,.6)] transition-[width]" :style="{ width: `${progress}%` }" /></div>
+      <div class="h-1 w-28 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-[#315E3D] shadow-[0_0_12px_rgba(49,94,61,.6)] transition-[width]" :style="{ width: `${progress}%` }" /></div>
     </div>
     <div v-if="failed" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white/45">3D preview unavailable</div>
   </div>

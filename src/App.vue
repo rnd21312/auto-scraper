@@ -9,11 +9,8 @@ import SocialProof from './components/SocialProof.vue';
 import SiteFooter from './components/SiteFooter.vue';
 import StickyMobileBar from './components/StickyMobileBar.vue';
 import QuoteModal from './components/QuoteModal.vue';
-import PageGateway from './components/PageGateway.vue';
-import FluidSmokeBackground from './components/FluidSmokeBackground.vue';
 import GlobalMotion from './components/GlobalMotion.vue';
 import HomePrimarySections from './components/HomePrimarySections.vue';
-import IndustrialArtwork from './components/IndustrialArtwork.vue';
 
 const phoneLink = '+17053333355';
 const route = useRoute();
@@ -48,14 +45,13 @@ function openQuote(context?: string) {
 </script>
 
 <template>
-  <div class="site-shell min-h-screen bg-[#F7F8F4] text-[#151A1D] selection:bg-[#A7D52C] selection:text-[#0D2935]">
-    <FluidSmokeBackground />
+  <div class="site-shell min-h-screen bg-[#F7F8F4] text-[#151A1D] selection:bg-[#315E3D] selection:text-[#0D2935]">
     <GlobalMotion />
     <SiteHeader @open-quote="openQuote()" />
     <main v-if="route.name === 'home'">
       <div class="current-hero-experience">
         <section id="hero" class="hero"><div class="hero-photo"></div><div class="container hero-grid">
-          <div class="hero-copy"><div class="eyebrow light"><span></span> Barrie & Simcoe County recycling yard</div><h1 class="hero-title" aria-label="Scrap metal in. Real value out."><span><i>Scrap metal in.</i></span><span><i>Real value out.</i></span></h1><p>A&A purchases and processes ferrous and non-ferrous scrap metal and qualifying end-of-life vehicles for Industrial, Dealers and Public customers.</p><div class="hero-points"><span><CheckCircle2 :size="18" /> Public drop-off</span><span><CheckCircle2 :size="18" /> Pickup & bins</span><span><CheckCircle2 :size="18" /> Transparent weighing</span></div><div class="hero-actions"><button class="button button-large" @click="openQuote()">Request service <ArrowRight :size="19" /></button><a class="button button-outline button-large" :href="`tel:${phoneLink}`"><Phone :size="19" /> Call the yard</a></div><div class="rating-row"><span class="google-rating-logo" aria-label="A&A location"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M21.56 12.23c0-.71-.06-1.39-.18-2.05H12v3.87h5.36a4.59 4.59 0 0 1-1.99 3.01v2.51h3.22c1.89-1.74 2.97-4.3 2.97-7.34Z"/><path fill="#34A853" d="M12 21.96c2.7 0 4.96-.89 6.61-2.41l-3.22-2.51c-.89.6-2.03.96-3.39.96-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A9.98 9.98 0 0 0 12 21.96Z"/><path fill="#FBBC05" d="M6.41 13.88A6.02 6.02 0 0 1 6.1 12c0-.65.11-1.28.31-1.88V7.53H3.08A9.98 9.98 0 0 0 2.02 12c0 1.61.39 3.13 1.06 4.47l3.33-2.59Z"/><path fill="#EA4335" d="M12 6c1.47 0 2.79.51 3.83 1.5l2.87-2.87A9.63 9.63 0 0 0 12 2.04a9.98 9.98 0 0 0-8.92 5.49l3.33 2.59C7.2 7.76 9.4 6 12 6Z"/></svg></span><strong>1993</strong><span class="stars"><Star v-for="n in 5" :key="n" :size="16" fill="currentColor" /></span><span>Established · 456 Tiffin St, Barrie</span></div></div>
+          <div class="hero-copy"><h1 class="hero-title" aria-label="Scrap metal in. Real value out."><span><i>Scrap metal in.</i></span><span><i>Real value out.</i></span></h1><p>A&A purchases and processes ferrous and non-ferrous scrap metal and qualifying end-of-life vehicles for Industrial, Dealers and Public customers.</p><div class="hero-points"><span><CheckCircle2 :size="18" /> Public drop-off</span><span><CheckCircle2 :size="18" /> Pickup & bins</span><span><CheckCircle2 :size="18" /> Transparent weighing</span></div><div class="hero-actions"><button class="button button-large" @click="openQuote()">Request service <ArrowRight :size="19" /></button><a class="button button-outline button-large" :href="`tel:${phoneLink}`"><Phone :size="19" /> Call the yard</a></div><div class="rating-row"><span class="google-rating-logo" aria-label="A&A location"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M21.56 12.23c0-.71-.06-1.39-.18-2.05H12v3.87h5.36a4.59 4.59 0 0 1-1.99 3.01v2.51h3.22c1.89-1.74 2.97-4.3 2.97-7.34Z"/><path fill="#34A853" d="M12 21.96c2.7 0 4.96-.89 6.61-2.41l-3.22-2.51c-.89.6-2.03.96-3.39.96-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A9.98 9.98 0 0 0 12 21.96Z"/><path fill="#FBBC05" d="M6.41 13.88A6.02 6.02 0 0 1 6.1 12c0-.65.11-1.28.31-1.88V7.53H3.08A9.98 9.98 0 0 0 2.02 12c0 1.61.39 3.13 1.06 4.47l3.33-2.59Z"/><path fill="#EA4335" d="M12 6c1.47 0 2.79.51 3.83 1.5l2.87-2.87A9.63 9.63 0 0 0 12 2.04a9.98 9.98 0 0 0-8.92 5.49l3.33 2.59C7.2 7.76 9.4 6 12 6Z"/></svg></span><strong>1993</strong><span class="stars"><Star v-for="n in 5" :key="n" :size="16" fill="currentColor" /></span><span>Established · 456 Tiffin St, Barrie</span></div></div>
           <div class="quote-card">
             <div v-if="!quoteSubmitted"><div class="quote-heading"><div><span class="kicker">Service inquiry</span><h2>What are you bringing?</h2></div><span class="time-pill"><Clock3 :size="15" /> 30 sec</span></div><div class="progress" :style="{ '--progress': `${(quoteStep - 1) * 50}%` }"><div class="progress-line"><span></span></div><button v-for="n in 3" :key="n" type="button" :class="{ active: quoteStep >= n }" @click="n < quoteStep && (quoteStep = n)">{{ n }}</button></div>
               <form @submit.prevent="advanceQuote"><div v-if="quoteStep === 1" class="form-step"><label>Material stream<select v-model="quote.year"><option value="">Choose material</option><option v-for="year in ['Ferrous metal','Non-ferrous metal','Mixed scrap','End-of-life vehicle','Other']" :key="year">{{ year }}</option></select></label><label>Service needed<select v-model="quote.make"><option value="">Choose service</option><option v-for="make in ['Public drop-off','Commercial pickup','Industrial pickup','Scrap-metal bin','Waste bin','Vehicle pickup']" :key="make">{{ make }}</option></select></label><label class="full">Material or vehicle details<input v-model="quote.model" placeholder="Type, estimated volume or vehicle details" /></label></div><div v-else-if="quoteStep === 2" class="form-step"><label class="full">Timing<select v-model="quote.condition"><option value="">Choose timing</option><option>As soon as available</option><option>This week</option><option>Recurring service</option><option>Planning ahead</option></select></label><label class="full">Service location<input v-model="quote.postal" placeholder="Barrie, Innisfil or postal code" /></label></div><div v-else class="form-step"><label class="full">Your name<input v-model="quote.name" placeholder="Full name" /></label><label class="full">Phone number<input v-model="quote.phone" inputmode="tel" placeholder="(705) 000-0000" /></label></div><button class="button quote-submit" :disabled="!stepReady">{{ quoteStep === 3 ? 'Send inquiry' : 'Continue' }} <ArrowRight :size="18" /></button></form><p class="secure-note"><ShieldCheck :size="15" /> Final acceptance and pricing are confirmed by A&A.</p></div>
@@ -86,14 +82,12 @@ function openQuote(context?: string) {
       </div>
 
       <div class="journey-shell relative isolate overflow-hidden">
-        <PageGateway />
         <MainSections @open-quote="openQuote" />
         <ReferenceGtaMap @open-quote="openQuote" />
         <SocialProof @open-quote="openQuote()" />
       </div>
     </main>
     <div v-else class="route-view-shell">
-      <IndustrialArtwork />
       <RouterView v-slot="{ Component }"><component :is="Component" @open-quote="openQuote" /></RouterView>
     </div>
     <SiteFooter @open-quote="openQuote()" />

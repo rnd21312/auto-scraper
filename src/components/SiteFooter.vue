@@ -2,7 +2,6 @@
 import { ArrowRight, CheckCircle2, Clock3, Mail, MapPin, Phone, Recycle } from '@lucide/vue';
 import { useRouter } from 'vue-router';
 import { siteConfig } from '../config/siteConfig';
-import IndustrialArtwork from './IndustrialArtwork.vue';
 
 defineEmits<{ 'open-quote': [] }>();
 const router = useRouter();
@@ -15,9 +14,7 @@ function goTo(path: string) { router.push(path); }
   <footer class="site-footer living-footer text-white">
     <div class="footer-cta-wrap">
       <div class="footer-cta">
-        <IndustrialArtwork compact />
         <div class="footer-cta-copy">
-          <span class="footer-kicker"><i /> MATERIAL IN MOTION · BARRIE, ONTARIO</span>
           <h2>Have metal ready to move?</h2>
           <p>Tell the yard what you have. We’ll help confirm drop-off, pickup, bins or a recurring account.</p>
         </div>
@@ -41,7 +38,7 @@ function goTo(path: string) { router.push(path); }
       <div class="footer-grid-new">
         <div class="footer-brand-panel">
           <button class="footer-brand" aria-label="Go to A&A home" @click="goTo('/')">
-            <span class="footer-logo-shell"><img src="/images/aa-auto-wreckers-logo.png" alt="" /></span>
+            <span class="footer-logo-shell"><img src="/brand/aa-icon.png" alt="" /></span>
             <span><strong>A&amp;A METALS</strong><small>Autowreckers &amp; Metals</small></span>
           </button>
           <p>Established Barrie recycling yard purchasing and processing scrap metal and qualifying end-of-life vehicles.</p>

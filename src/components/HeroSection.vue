@@ -246,24 +246,24 @@ onUnmounted(() => {
       <div class="hero-copy relative z-20 lg:max-w-2xl">
         <h1 class="hero-title max-w-3xl font-black leading-[.92] tracking-[-.06em]">
           <span class="block overflow-hidden pb-1"><span class="hero-title-line block">OLD CARS.</span></span>
-          <span class="block overflow-hidden pb-2"><span class="hero-title-line block text-[#A7D52C]">NEW VALUE.</span></span>
+          <span class="block overflow-hidden pb-2"><span class="hero-title-line block text-[#A9B4AD]">NEW VALUE.</span></span>
         </h1>
 
         <p class="hero-lead mt-6 max-w-xl text-base leading-7 text-white/68 sm:text-lg">We recover unwanted vehicles, pay you on pickup and return every usable part to the road or recycling stream.</p>
 
         <div class="hero-actions mt-7 flex items-center gap-3">
-          <button class="group flex h-13 cursor-pointer items-center rounded-[14px] bg-[#A7D52C] px-6 text-sm font-black text-[#071A22] shadow-[0_12px_36px_rgba(167,213,44,.2)] transition-colors duration-200 hover:bg-[#B8EB3C]" @click="emit('open-quote')"><Sparkles class="mr-2 h-4 w-4" />GET MY SCRAP VALUE<ArrowRight class="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" /></button>
-          <a :href="`tel:${siteConfig.contact.phoneRaw}`" class="flex h-13 items-center rounded-[14px] bg-[#153744] px-5 text-sm font-extrabold text-white transition-colors duration-200 hover:bg-[#1C4655]"><Phone class="mr-2 h-4 w-4 text-[#A7D52C]" />{{ siteConfig.contact.phoneFormatted }}</a>
+          <button class="group flex h-13 cursor-pointer items-center rounded-[14px] bg-[#315E3D] px-6 text-sm font-black text-white transition-colors duration-200 hover:bg-[#3A6B48]" @click="emit('open-quote')"><Sparkles class="mr-2 h-4 w-4" />GET MY SCRAP VALUE<ArrowRight class="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" /></button>
+          <a :href="`tel:${siteConfig.contact.phoneRaw}`" class="flex h-13 items-center rounded-[14px] bg-[#153744] px-5 text-sm font-extrabold text-white transition-colors duration-200 hover:bg-[#1C4655]"><Phone class="mr-2 h-4 w-4 text-[#A9B4AD]" />{{ siteConfig.contact.phoneFormatted }}</a>
         </div>
 
         <div class="hero-metrics mt-7 flex items-start gap-10 sm:gap-16">
           <div class="hero-metric">
             <strong class="block text-2xl font-black text-[#B7E942] sm:text-3xl">$0</strong>
-            <span class="mt-1.5 block text-[9px] font-black uppercase tracking-[.17em] text-white/48">Pickup cost</span>
+            
           </div>
           <div class="hero-metric">
             <strong class="block text-2xl font-black text-[#B7E942] sm:text-3xl">Same day</strong>
-            <span class="mt-1.5 block text-[9px] font-black uppercase tracking-[.17em] text-white/48">GTA pickup</span>
+            
           </div>
         </div>
       </div>

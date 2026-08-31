@@ -60,23 +60,23 @@ onUnmounted(() => {
   >
     <a
       :href="`tel:${siteConfig.contact.phoneRaw}`"
-      class="mobile-island-action flex h-11 min-w-0 items-center justify-center rounded-2xl text-[11px] font-black text-white transition-colors hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A7D52C]"
+      class="mobile-island-action flex h-11 min-w-0 items-center justify-center rounded-2xl text-[11px] font-black text-white transition-colors hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E3D]"
       aria-label="Call A&A Autowreckers & Metals"
     >
-      <Phone class="mr-1.5 h-4 w-4 shrink-0 text-[#A7D52C]" aria-hidden="true" />
+      <Phone class="mr-1.5 h-4 w-4 shrink-0 text-[#A9B4AD]" aria-hidden="true" />
       <span>Call</span>
     </a>
     <a
       :href="`sms:${siteConfig.contact.phoneRaw}`"
-      class="mobile-island-action flex h-11 min-w-0 items-center justify-center rounded-2xl text-[11px] font-black text-white transition-colors hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A7D52C]"
+      class="mobile-island-action flex h-11 min-w-0 items-center justify-center rounded-2xl text-[11px] font-black text-white transition-colors hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E3D]"
       aria-label="Text A&A Autowreckers & Metals"
     >
-      <MessageSquare class="mr-1.5 h-4 w-4 shrink-0 text-[#A7D52C]" aria-hidden="true" />
+      <MessageSquare class="mr-1.5 h-4 w-4 shrink-0 text-[#A9B4AD]" aria-hidden="true" />
       <span>Text</span>
     </a>
     <button
       type="button"
-      class="mobile-island-action flex h-11 min-w-0 cursor-pointer items-center justify-center rounded-2xl bg-[#A7D52C] px-2 text-[11px] font-black text-[#0D2935] shadow-[0_8px_22px_rgba(167,213,44,.22)] transition-colors hover:bg-[#b8e33b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      class="mobile-island-action flex h-11 min-w-0 cursor-pointer items-center justify-center rounded-2xl bg-[#315E3D] px-2 text-[11px] font-black text-white transition-colors hover:bg-[#3A6B48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       @click="$emit('open-quote')"
     >
       <span>Request Service</span>
