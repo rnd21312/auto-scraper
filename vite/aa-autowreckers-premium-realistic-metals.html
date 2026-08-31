@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>A&A Autowreckers & Metals — Scrap Metal & Vehicle Recycling in Barrie</title>
+<meta name="description" content="A&A Autowreckers & Metals buys and recycles ferrous and non-ferrous scrap metal, end-of-life vehicles, batteries and catalytic converters in Barrie, Ontario."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#0f1210;--bg2:#151916;--paper:#f1efe8;--paper2:#e6e9e3;--ink:#111411;
+  --green:#466f56;--green2:#264b37;--lime:#9ec2a6;--gold:#d0b469;--steel:#a7ada8;
+  --line:rgba(255,255,255,.12);--line2:rgba(17,20,17,.12);--radius:26px;--max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,Arial,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+img{display:block;width:100%}
+.container{width:min(calc(100% - 40px),var(--max));margin:auto}
+section{position:relative;padding:120px 0}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(4.2rem,8.4vw,9.2rem);line-height:.82;letter-spacing:-.065em;text-transform:uppercase}
+h2{font-size:clamp(2.8rem,5.2vw,5.8rem);line-height:.92;letter-spacing:-.055em}
+h3{font-size:clamp(1.35rem,2vw,2rem);line-height:1}
+p{color:#565d57}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border:1px solid var(--line2);border-radius:999px;font-weight:800;transition:.3s ease;position:relative;overflow:hidden}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-120%);transition:.5s}
+.btn:hover:before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.green{background:var(--green2);border-color:var(--green2);color:#fff}
+.navbar{position:fixed;z-index:100;top:16px;left:0;right:0}
+.nav{width:min(calc(100% - 24px),1380px);margin:auto;padding:10px 12px 10px 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(241,239,232,.82);backdrop-filter:blur(18px);border:1px solid rgba(17,20,17,.08);border-radius:18px;box-shadow:0 14px 45px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.035em}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,#252a26,#0f120f);position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.logo-mark:before{content:"A&A";position:absolute;color:var(--gold);font-size:.52rem;font-weight:900;left:6px;top:10px}
+.navlinks{display:flex;gap:22px;font-size:.82rem;font-weight:800}
+.navlinks a{opacity:.72;transition:.25s}.navlinks a:hover{opacity:1}
+.mobile-trigger{display:none;background:none;border:0;font-size:1.3rem}
+.hero{padding-top:120px;min-height:100vh;background:radial-gradient(circle at 72% 32%,#2a302b 0,#111512 34%,#0c0f0d 72%);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:36px;align-items:end;min-height:calc(100vh - 120px)}
+.hero-copy{position:relative;z-index:3;padding-bottom:46px}
+.hero-copy .eyebrow{color:#b6cbbd}
+.hero-copy p{color:#b9c0bb;max-width:700px;font-size:1.08rem}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{border-color:rgba(255,255,255,.25);color:#fff}.hero .btn.dark{background:#fff;color:#111;border-color:#fff}
+.hero-art{position:relative;z-index:2;min-height:680px}
+.scrap-orbit{position:absolute;left:50%;top:48%;width:520px;height:520px;border:1px solid rgba(255,255,255,.08);border-radius:50%;transform:translate(-50%,-50%)}
+.scrap-orbit:before,.scrap-orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.05);border-radius:50%}
+.scrap-orbit:before{inset:64px}.scrap-orbit:after{inset:128px}
+.metal-core{position:absolute;left:50%;top:49%;width:210px;height:210px;transform:translate(-50%,-50%) rotate(8deg);border-radius:28px;background:linear-gradient(145deg,#c7cbc8 0,#707771 28%,#d7dbd8 48%,#555c56 75%,#aab0ab 100%);box-shadow:0 50px 80px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.25)}
+.metal-core:after{content:"SCRAP";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;letter-spacing:.2em;color:#242824}
+.fragment{
+  position:absolute;
+  filter:drop-shadow(0 22px 24px rgba(0,0,0,.38));
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.fragment:before,.fragment:after{content:"";position:absolute}
+
+/* realistic steel bolt */
+.f1{
+  width:118px;height:24px;left:8%;top:17%;
+  transform:rotate(23deg);
+  border-radius:5px 12px 12px 5px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.06) 20%,transparent 38%),
+    linear-gradient(90deg,#545a56 0 8%,#cfd4d0 13%,#777e79 27%,#e5e8e6 43%,#696f6b 63%,#c8ceca 79%,#4e5550 100%);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 -5px 7px rgba(0,0,0,.25),inset 0 3px 4px rgba(255,255,255,.35);
+}
+.f1:before{
+  width:35px;height:38px;left:-17px;top:-8px;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  background:linear-gradient(145deg,#d9ddda,#626964 55%,#a7ada9);
+  border:1px solid rgba(255,255,255,.22);
+}
+.f1:after{
+  width:48px;height:2px;right:8px;top:5px;
+  background:repeating-linear-gradient(90deg,rgba(25,29,26,.7) 0 2px,transparent 2px 5px);
+  box-shadow:0 5px 0 rgba(25,29,26,.5),0 10px 0 rgba(25,29,26,.45);
+}
+
+/* realistic steel washer */
+.f2{
+  width:72px;height:72px;right:11%;top:18%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 28%,rgba(255,255,255,.85),transparent 16%),
+    radial-gradient(circle,#101410 0 24%,#6a716c 25% 35%,#d5d9d6 50%,#737a75 68%,#c0c5c1 82%,#4f5651 100%);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35);
+}
+.f2:after{
+  inset:23px;border-radius:50%;
+  background:radial-gradient(circle at 65% 35%,#303632,#111411 72%);
+  box-shadow:inset 0 0 8px rgba(0,0,0,.8);
+}
+
+/* copper wire coil */
+.f3{
+  width:104px;height:74px;left:7%;bottom:15%;
+  transform:rotate(-12deg);
+  border-radius:50%;
+  border:8px solid #a85b2f;
+  box-shadow:
+    inset 0 0 0 3px #d48a56,
+    0 0 0 3px #6c321b,
+    0 0 0 8px #b76638;
+  background:transparent;
+}
+.f3:before{
+  inset:10px;border-radius:50%;
+  border:5px solid #d98c57;
+  box-shadow:0 0 0 4px #8a4427,0 0 0 8px #c77444;
+}
+.f3:after{
+  width:64px;height:7px;right:-45px;top:19px;
+  border-radius:99px;
+  background:linear-gradient(180deg,#efad77,#a14e29 60%,#6b321d);
+  transform:rotate(26deg);
+}
+
+/* machined steel gear */
+.f4{
+  width:82px;height:82px;right:8%;bottom:16%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle,#121512 0 15%,#656c67 16% 24%,#d4d8d5 39%,#666d68 58%,#bcc2bd 75%,#525954 100%);
+  clip-path:polygon(50% 0,60% 10%,72% 5%,79% 18%,94% 20%,91% 35%,100% 45%,90% 55%,96% 70%,81% 75%,76% 91%,61% 86%,50% 100%,40% 88%,25% 94%,20% 79%,5% 75%,10% 60%,0 50%,10% 40%,5% 25%,20% 20%,25% 5%,40% 11%);
+}
+.f4:after{inset:29px;border-radius:50%;background:#111411;box-shadow:inset 0 0 7px #000}
+
+/* bent aluminum strip */
+.f5{
+  width:28px;height:122px;left:18%;top:42%;
+  transform:rotate(67deg) perspective(250px) rotateX(16deg);
+  border-radius:5px;
+  background:
+    linear-gradient(90deg,#747b76,#eff2f0 25%,#9ca39e 47%,#f6f7f6 68%,#636a65);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 0 9px rgba(0,0,0,.22);
+}
+.f5:before{inset:8px 5px;border-left:2px solid rgba(255,255,255,.28);border-right:2px solid rgba(0,0,0,.18)}
+
+/* jagged steel plate shard */
+.f6{
+  width:132px;height:50px;right:13%;top:46%;
+  transform:rotate(-17deg);
+  clip-path:polygon(0 18%,28% 0,61% 13%,100% 0,90% 48%,100% 100%,54% 82%,18% 100%,5% 69%);
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.55),transparent 22%),
+    linear-gradient(145deg,#525954 0,#b8beb9 24%,#686f69 52%,#d4d8d5 72%,#565d57 100%);
+  border:1px solid rgba(255,255,255,.2);
+}
+.f6:after{
+  width:65%;height:2px;left:18%;top:24px;
+  background:rgba(38,43,39,.4);
+  transform:rotate(4deg);
+}
+
+.label{position:absolute;padding:9px 11px;border:1px solid rgba(255,255,255,.14);background:rgba(10,13,11,.56);backdrop-filter:blur(12px);border-radius:999px;font-size:.68rem;letter-spacing:.13em;font-weight:800}
+.l1{left:4%;top:9%}.l2{right:3%;top:12%}.l3{left:2%;bottom:8%}.l4{right:2%;bottom:9%}.l5{left:50%;top:4%;transform:translateX(-50%)}
+.scrap-bed{position:absolute;left:-3%;right:-3%;bottom:-5%;height:170px;background:
+linear-gradient(0deg,rgba(5,7,6,1),rgba(5,7,6,.4) 58%,transparent),
+repeating-linear-gradient(26deg,#3a403b 0 14px,#6a716b 14px 24px,#292e2a 24px 36px);clip-path:polygon(0 45%,8% 36%,16% 46%,26% 28%,35% 43%,46% 22%,58% 39%,67% 30%,77% 43%,88% 26%,100% 42%,100% 100%,0 100%)}
+.hero-stat{position:absolute;right:22px;bottom:34px;z-index:4;text-align:right}.hero-stat strong{font-size:2rem}.hero-stat span{display:block;color:#a9b0aa;font-size:.75rem}
+.ticker{background:#e4e6e1;border-bottom:1px solid var(--line2);overflow:hidden}.ticker-track{display:flex;width:max-content;padding:14px 0;gap:34px;animation:marquee 28s linear infinite;font-size:.72rem;letter-spacing:.14em;font-weight:900}
+.ticker-track span:after{content:"•";margin-left:34px;color:var(--green)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}.section-head p{max-width:560px;margin:0}
+.reveal-plate{position:absolute;inset:0;background:linear-gradient(140deg,#282d29,#111512);z-index:5;transform-origin:left}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.service{position:relative;min-height:390px;border-radius:22px;padding:20px;background:#fff;border:1px solid var(--line2);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.35s}
+.service:hover{transform:translateY(-8px)}
+.service:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-70px;bottom:-80px;background:radial-gradient(circle,#b9c8bd,transparent 65%);transition:.4s}.service:hover:after{transform:scale(1.4)}
+.service.dark{background:#151916;color:#fff}.service.dark p{color:#b8c0ba}
+.service.green{background:#274b37;color:#fff}.service.green p{color:#c8d5cc}
+.service .idx{font-size:.68rem;letter-spacing:.15em}
+.customer-panels{display:flex;gap:12px;height:590px}.customer{flex:1;position:relative;overflow:hidden;border-radius:24px;color:#fff;transition:flex .45s cubic-bezier(.2,.8,.2,1)}
+.customer:hover{flex:1.55}
+.customer img{position:absolute;inset:0;height:100%;object-fit:cover;transition:.6s}.customer:hover img{transform:scale(1.06)}
+.customer:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.86))}
+.customer-content{position:absolute;z-index:2;inset:auto 24px 24px}.customer h3{font-size:clamp(2rem,3.5vw,4rem);margin-bottom:14px}
+.customer p{color:rgba(255,255,255,.74);max-width:450px}.customer ul{padding-left:18px;opacity:0;max-height:0;overflow:hidden;transition:.4s}.customer:hover ul{opacity:1;max-height:180px}
+.material-shell{position:relative}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}.tab{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:9px 13px;font-size:.72rem;font-weight:900;cursor:pointer}.tab.active{background:#111;color:#fff}
+.material-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.material{min-height:170px;border-radius:20px;background:#fff;border:1px solid var(--line2);padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.3s}
+.material:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(0,0,0,.08)}
+.scan{position:absolute;left:-30%;top:0;width:18%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg);opacity:0}.material:hover .scan{animation:scan .8s ease}
+@keyframes scan{0%{left:-30%;opacity:0}15%{opacity:1}100%{left:120%;opacity:0}}
+.status{display:flex;gap:7px;align-items:center;color:var(--green);font-size:.68rem;font-weight:900}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.pricing{background:#111512;color:#fff}.pricing p{color:#b7beb8}.pricing-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px}.price-list{border-top:1px solid var(--line)}
+.price-row{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0;position:relative}
+.price-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#444b45,#929a93);transition:.25s}.price-row:hover .price-icon{transform:rotate(8deg) translateY(-3px)}
+.price-row span:last-child{font-size:.7rem;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.yard-shell{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;background:#dfe4df;border-radius:28px;padding:18px}.yard-map{position:relative;min-height:590px;border-radius:22px;overflow:hidden;background:
+linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px),
+linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),
+#bfc8c0;background-size:34px 34px}
+.y-road{position:absolute;left:7%;right:7%;top:48%;height:95px;background:#707872;border-radius:30px}
+.scale{position:absolute;left:43%;top:50%;width:160px;height:52px;transform:translateY(-50%);background:#222722;border:4px solid #bcc1bd}
+.unload{position:absolute;right:8%;top:25%;width:210px;height:180px;border:2px dashed #5e665f;border-radius:20px;background:rgba(255,255,255,.18)}
+.truck{position:absolute;left:9%;top:50%;width:95px;height:44px;transform:translateY(-50%);background:var(--gold);border-radius:8px 16px 8px 8px;box-shadow:inset -18px 0 #9e8743}
+.truck:before,.truck:after{content:"";position:absolute;width:16px;height:16px;background:#1d211e;border-radius:50%;bottom:-8px}.truck:before{left:12px}.truck:after{right:12px}
+.yard-label{position:absolute;background:#fff;border-radius:999px;padding:7px 9px;font-size:.65rem;font-weight:900}.yl1{left:7%;top:37%}.yl2{left:43%;top:37%}.yl3{right:10%;top:18%}
+.steps{display:grid;gap:9px}.step{padding:17px;border-radius:16px;background:#fff;border:1px solid var(--line2);transition:.3s}.step.active{background:#111;color:#fff}.step.active p{color:#c0c7c1}
+.flow{background:#171b18;color:#fff;overflow:hidden}.flow p{color:#bac2bc}.flow-track{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:42px}.flow-card{min-height:200px;border:1px solid var(--line);border-radius:20px;padding:18px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}.flow-card:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.conveyor{margin-top:34px;height:110px;border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden;background:#0f120f}.belt{position:absolute;left:0;right:0;bottom:18px;height:18px;background:repeating-linear-gradient(90deg,#444b45 0 24px,#262b27 24px 46px)}
+.scrap-item{position:absolute;bottom:42px;width:48px;height:34px;background:linear-gradient(145deg,#aeb4af,#58605a);border-radius:6px;animation:conveyor 10s linear infinite}
+.scrap-item:nth-child(2){animation-delay:-2s;width:28px;height:50px}.scrap-item:nth-child(3){animation-delay:-4s;width:58px}.scrap-item:nth-child(4){animation-delay:-6s;width:36px;height:36px;border-radius:50%}.scrap-item:nth-child(5){animation-delay:-8s;width:68px}
+@keyframes conveyor{from{left:-12%}to{left:105%}}
+.commercial-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dark-panel,.bin-panel{min-height:560px;border-radius:26px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.dark-panel{background:#244734;color:#fff}.dark-panel p{color:#d0dad3}.bin-panel{color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.76)),url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1400&q=80') center/cover}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.tags span{border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:8px 10px;font-size:.68rem}
+.vehicle-section{background:#e8ebe6}.vehicle-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}.vehicle-copy{background:#fff;border:1px solid var(--line2);border-radius:26px;padding:32px}.vehicle-art{background:#121613;border-radius:26px;min-height:620px;position:relative;overflow:hidden;color:#fff}
+.car{position:absolute;left:50%;top:47%;width:370px;height:150px;transform:translate(-50%,-50%);background:linear-gradient(145deg,#b3b9b4,#5b625c);clip-path:polygon(11% 63%,20% 32%,39% 20%,67% 20%,80% 37%,94% 47%,96% 75%,88% 80%,18% 80%,5% 72%);filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.wheel{position:absolute;width:74px;height:74px;border-radius:50%;background:#1a1d1b;border:13px solid #4d534e;top:57%}.wl{left:31%}.wr{right:29%}
+.explode-label{position:absolute;font-size:.68rem;letter-spacing:.12em;border:1px solid rgba(255,255,255,.16);padding:8px 9px;border-radius:999px;background:rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.el1{left:10%;top:22%}.el2{right:12%;top:28%}.el3{left:12%;bottom:16%}.el4{right:12%;bottom:14%}
+.vehicle-steps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:25px 0}.vehicle-step{padding:16px;background:#f1f2ed;border-radius:15px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bento article{min-height:185px;padding:20px;background:#fff;border:1px solid var(--line2);border-radius:20px}.bento article:nth-child(1),.bento article:nth-child(5){grid-column:span 2}
+.identifier{background:#dfe4df}.searchbox{max-width:760px;background:#fff;border:1px solid var(--line2);border-radius:18px;padding:15px 17px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden}.searchbox:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--green);left:-5px;box-shadow:0 0 18px var(--green);animation:searchscan 3.2s linear infinite}
+@keyframes searchscan{to{left:101%}}
+.searchbox input{border:0;outline:0;background:transparent;width:100%}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.result{background:#fff;border-radius:17px;padding:17px}.result .status.bad{color:#a13d35}.result .status.bad .dot{background:#a13d35}
+.careers{background:#244734;color:#fff}.careers p{color:#cbd8cf}.careers-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.career-image{min-height:620px;border-radius:26px;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=80') center/cover}
+.jobgrid{display:grid;gap:8px;margin:24px 0}.job{padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:15px;transition:.3s}.job:hover{background:rgba(255,255,255,.06);transform:translateX(6px)}
+.loop-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center}.loop{aspect-ratio:1;border:1px solid var(--line2);border-radius:50%;position:relative}.loop:before,.loop:after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(17,20,17,.2);inset:13%}.loop:after{inset:28%}.loop-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;text-align:center;font-weight:900}
+.loop-node{position:absolute;padding:8px 10px;background:#fff;border:1px solid var(--line2);border-radius:999px;font-size:.68rem;font-weight:900}.n1{left:50%;top:2%;transform:translateX(-50%)}.n2{right:2%;top:27%}.n3{right:7%;bottom:18%}.n4{left:50%;bottom:2%;transform:translateX(-50%)}.n5{left:2%;bottom:24%}.n6{left:5%;top:24%}
+.location-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}.map{min-height:500px;border-radius:26px;background:
+radial-gradient(circle at 60% 42%,rgba(70,111,86,.35),transparent 10%),
+linear-gradient(24deg,#d8ddd8,#bfc7c0);position:relative;overflow:hidden}
+.map:before,.map:after{content:"";position:absolute;background:rgba(17,20,17,.12)}.map:before{width:120%;height:16px;left:-10%;top:48%;transform:rotate(-12deg)}.map:after{height:120%;width:12px;left:55%;top:-10%;transform:rotate(19deg)}
+.pin{position:absolute;left:57%;top:43%;width:30px;height:30px;border-radius:50% 50% 50% 0;background:var(--green2);transform:rotate(-45deg)}.pin:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;left:10px;top:10px}
+.faq{max-width:980px;margin:auto}.faq-item{border-top:1px solid var(--line2)}.faq-q{width:100%;background:none;border:0;padding:22px 0;text-align:left;display:flex;justify-content:space-between;font-weight:900;cursor:pointer}.faq-a{max-height:0;overflow:hidden;color:#5b625c;transition:max-height .35s}.faq-item.open .faq-a{max-height:150px;padding-bottom:20px}
+.final{background:var(--gold);overflow:hidden}.ring{position:absolute;right:-100px;top:50%;width:520px;height:520px;border:1px solid rgba(17,20,17,.22);border-radius:50%;transform:translateY(-50%);animation:spin 26s linear infinite}.ring:before,.ring:after{content:"";position:absolute;border:1px solid rgba(17,20,17,.18);border-radius:50%;inset:60px}.ring:after{inset:120px}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+footer{background:#0d100e;color:#fff;padding:70px 0 30px}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:34px}.footer-col a{display:block;color:#c1c7c2;margin:8px 0;font-size:.9rem}.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:#8d958e;font-size:.8rem}
+.cursor{position:fixed;left:0;top:0;width:18px;height:18px;border:1px solid rgba(255,255,255,.65);border-radius:50%;pointer-events:none;z-index:200;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s}.cursor.big{width:44px;height:44px}
+@media(max-width:1100px){
+ .navlinks{display:none}.mobile-trigger{display:block}
+ .hero-grid,.pricing-grid,.yard-shell,.commercial-grid,.vehicle-grid,.careers-grid,.loop-wrap,.location-grid{grid-template-columns:1fr}
+ .hero-art{min-height:560px}.services-grid,.material-grid,.results{grid-template-columns:repeat(2,1fr)}
+ .customer-panels{height:auto;display:grid}.customer{height:450px}.customer:hover{flex:1}
+ .flow-track{grid-template-columns:repeat(3,1fr)}.bento{grid-template-columns:1fr 1fr}
+ .bento article:nth-child(1),.bento article:nth-child(5){grid-column:span 1}
+ .footer-grid{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:700px){
+ .container{width:min(calc(100% - 24px),var(--max))}section{padding:80px 0}.nav .btn{display:none}
+ h1{font-size:clamp(3.2rem,16vw,5.2rem)}.hero{padding-top:105px}.hero-copy{padding-bottom:0}.hero-art{min-height:500px}
+ .scrap-orbit{width:370px;height:370px}.metal-core{width:160px;height:160px}
+ .section-head{display:block}.services-grid,.material-grid,.results,.bento,.vehicle-steps{grid-template-columns:1fr}
+ .flow-track{display:flex;overflow-x:auto}.flow-card{min-width:230px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+ .footer-bottom{display:block}.cursor{display:none}.hero-stat{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<header class="navbar">
+  <nav class="nav">
+    <a href="#hero" class="logo"><span class="logo-mark"></span><span>A&A Autowreckers & Metals</span></a>
+    <div class="navlinks">
+      <a href="#what-we-buy">What We Buy</a><a href="#commercial">Commercial</a><a href="#vehicles">Vehicles</a>
+      <a href="#pricing">Pricing</a><a href="#careers">Careers</a><a href="#location">Contact</a>
+    </div>
+    <a class="btn dark" href="#pricing">Get Pricing ↗</a>
+    <button class="mobile-trigger" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <canvas id="particleCanvas"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Barrie, Ontario · Est. 1993</div>
+      <h1>Metal in.<br>Value out.</h1>
+      <p>Recycling metal and end-of-life vehicles for businesses, dealers, independent suppliers and the public across Barrie and Simcoe County.</p>
+      <div class="hero-actions">
+        <a href="#what-we-buy" class="btn dark magnet">Sell Your Scrap ↗</a>
+        <a href="#vehicles" class="btn magnet">Sell Your Vehicle ↗</a>
+        <a href="#commercial" class="btn magnet">Commercial Services ↗</a>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <div class="scrap-orbit"></div><div class="metal-core"></div>
+      <!-- realistic floating recyclable metals: bolt, washer, copper coil, steel gear, aluminum strip, steel shard -->
+      <div class="fragment f1" aria-hidden="true"></div><div class="fragment f2" aria-hidden="true"></div><div class="fragment f3" aria-hidden="true"></div><div class="fragment f4" aria-hidden="true"></div><div class="fragment f5" aria-hidden="true"></div><div class="fragment f6" aria-hidden="true"></div>
+      <span class="label l1">STEEL</span><span class="label l2">COPPER</span><span class="label l3">ALUMINUM</span><span class="label l4">BRASS</span><span class="label l5">VEHICLES</span>
+      <div class="scrap-bed"></div>
+      <div class="hero-stat"><strong>Since 1993</strong><span>Barrie recycling yard</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+  <span>SCRAP METAL</span><span>FERROUS + NON-FERROUS</span><span>INDUSTRIAL</span><span>DEALERS</span><span>PUBLIC</span><span>VEHICLE RECYCLING</span><span>BINS + PICKUP</span>
+  <span>SCRAP METAL</span><span>FERROUS + NON-FERROUS</span><span>INDUSTRIAL</span><span>DEALERS</span><span>PUBLIC</span><span>VEHICLE RECYCLING</span><span>BINS + PICKUP</span>
+</div></div>
+
+<section>
+<div class="reveal-plate"></div>
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow">Start here</div><h2>What are you recycling today?</h2></div><p>Four direct routes into A&A: scrap metal, vehicles for recycling, commercial material streams and container or pickup service.</p></div>
+  <div class="services-grid">
+    <article class="service"><span class="idx">01 / METALS</span><div><h3>Scrap Metal</h3><p>Ferrous and non-ferrous metal purchased at our Barrie yard.</p></div><a href="#what-we-buy">Explore Metals ↗</a></article>
+    <article class="service dark"><span class="idx">02 / VEHICLES</span><div><h3>Vehicle Recycling</h3><p>Unwanted, damaged, non-running and end-of-life vehicles.</p></div><a href="#vehicles">Sell a Vehicle ↗</a></article>
+    <article class="service"><span class="idx">03 / COMMERCIAL</span><div><h3>Commercial Scrap</h3><p>Recurring material from contractors, dealers, businesses and suppliers.</p></div><a href="#commercial">Commercial Services ↗</a></article>
+    <article class="service green"><span class="idx">04 / LOGISTICS</span><div><h3>Bins & Pickup</h3><p>Container and collection options for qualifying commercial material.</p></div><a href="#commercial">Request Service ↗</a></article>
+  </div>
+</div>
+</section>
+
+<section id="customer-types">
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow">Customer types</div><h2>Built for every kind of supplier.</h2></div><p>Industrial operators, automotive businesses and members of the public all get a clear path through the same recycling ecosystem.</p></div>
+  <div class="customer-panels">
+    <article class="customer hoverable"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80" alt="Industrial recycling"/><div class="customer-content"><div class="eyebrow" style="color:#c9d7cd">01</div><h3>Industrial</h3><p>Reliable recycling solutions for recurring or high-volume scrap streams.</p><ul><li>Commercial pickup</li><li>Scrap bins</li><li>Recurring scheduling</li><li>Volume handling</li></ul><a class="btn" href="#commercial">Explore Commercial Solutions ↗</a></div></article>
+    <article class="customer hoverable"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Automotive dealer"/><div class="customer-content"><div class="eyebrow" style="color:#c9d7cd">02</div><h3>Dealers</h3><p>Automotive businesses, dealers and recurring suppliers get a dependable recycling partner.</p><ul><li>Vehicle acquisition</li><li>Automotive metals</li><li>Catalytic converters</li><li>Batteries</li></ul><a class="btn" href="#commercial">Become an A&A Partner ↗</a></div></article>
+    <article class="customer hoverable"><img src="https://images.unsplash.com/photo-1592838064575-70ed626d3a0e?auto=format&fit=crop&w=1200&q=80" alt="Public recycling customer"/><div class="customer-content"><div class="eyebrow" style="color:#c9d7cd">03</div><h3>Public</h3><p>Bring accepted scrap directly to the Barrie yard for a straightforward recycling experience.</p><ul><li>Scrap-metal drop-off</li><li>Vehicle recycling</li><li>Transparent weighing</li><li>Simple yard access</li></ul><a class="btn" href="#location">Visit the Barrie Yard ↗</a></div></article>
+  </div>
+</div>
+</section>
+
+<section id="what-we-buy">
+<div class="reveal-plate"></div>
+<div class="container material-shell">
+  <div class="section-head"><div><div class="eyebrow">Material explorer</div><h2>We buy more than cars.</h2></div><p>Filter common ferrous, non-ferrous, automotive and specialty recycling materials.</p></div>
+  <div class="tabs">
+    <button class="tab active" data-filter="all">ALL</button><button class="tab" data-filter="ferrous">FERROUS</button><button class="tab" data-filter="nonferrous">NON-FERROUS</button><button class="tab" data-filter="automotive">AUTOMOTIVE</button><button class="tab" data-filter="specialty">SPECIALTY</button>
+  </div>
+  <div class="material-grid">
+    <article class="material hoverable" data-cat="ferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Steel</h3><p>Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="ferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Cast Iron</h3><p>Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="nonferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Copper</h3><p>Non-Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="nonferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Aluminum</h3><p>Non-Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="nonferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Brass</h3><p>Non-Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="nonferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Stainless Steel</h3><p>Non-Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="specialty"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Electric Motors</h3><p>Specialty</p></div></article>
+    <article class="material hoverable" data-cat="nonferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Insulated Wire</h3><p>Non-Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="nonferrous"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Radiators</h3><p>Non-Ferrous</p></div></article>
+    <article class="material hoverable" data-cat="specialty"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Compressors</h3><p>Specialty</p></div></article>
+    <article class="material hoverable" data-cat="automotive specialty"><span class="scan"></span><div class="status"><span class="dot"></span>CONTACT US</div><div><h3>Catalytic Converters</h3><p>Automotive</p></div></article>
+    <article class="material hoverable" data-cat="automotive specialty"><span class="scan"></span><div class="status"><span class="dot"></span>CONTACT US</div><div><h3>Batteries</h3><p>Automotive / Industrial</p></div></article>
+    <article class="material hoverable" data-cat="automotive"><span class="scan"></span><div class="status"><span class="dot"></span>ACCEPTED</div><div><h3>Vehicles</h3><p>End-of-Life</p></div></article>
+  </div>
+</div>
+</section>
+
+<section class="pricing" id="pricing">
+<div class="container pricing-grid">
+  <div><div class="eyebrow" style="color:#a8c0af">Pricing</div><h2>Market-based pricing. Straightforward valuation.</h2><p>Pricing varies with commodity markets, grade, contamination, weight and quantity. Contact A&A for current rates.</p><div style="display:flex;gap:9px;flex-wrap:wrap"><a class="btn green" href="#">View Scrap Pricing ↗</a><a class="btn" style="color:white;border-color:#4b544d" href="#">Call for Today’s Price ↗</a></div></div>
+  <div class="price-list">
+    <div class="price-row hoverable"><div class="price-icon"></div><strong>Copper</strong><span>REQUEST CURRENT PRICE</span></div>
+    <div class="price-row hoverable"><div class="price-icon"></div><strong>Aluminum</strong><span>REQUEST CURRENT PRICE</span></div>
+    <div class="price-row hoverable"><div class="price-icon"></div><strong>Brass</strong><span>REQUEST CURRENT PRICE</span></div>
+    <div class="price-row hoverable"><div class="price-icon"></div><strong>Steel</strong><span>REQUEST CURRENT PRICE</span></div>
+    <div class="price-row hoverable"><div class="price-icon"></div><strong>Stainless Steel</strong><span>REQUEST CURRENT PRICE</span></div>
+  </div>
+</div>
+</section>
+
+<section id="how-it-works">
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow">Transparent weighing</div><h2>Drive in. Weigh. Unload. Get paid.</h2></div><p>A signature animated yard flow explaining the scale-based recycling process.</p></div>
+  <div class="yard-shell">
+    <div class="yard-map">
+      <div class="y-road"></div><div class="scale"></div><div class="unload"></div><div class="truck" id="yardTruck"></div>
+      <span class="yard-label yl1">ENTRANCE</span><span class="yard-label yl2">SCALE</span><span class="yard-label yl3">UNLOAD</span>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="1"><strong>01 — ARRIVE</strong><p>Enter the Barrie yard.</p></div>
+      <div class="step" data-step="2"><strong>02 — FIRST WEIGH</strong><p>Loaded vehicle enters the scale.</p></div>
+      <div class="step" data-step="3"><strong>03 — UNLOAD</strong><p>Unload accepted material.</p></div>
+      <div class="step" data-step="4"><strong>04 — SECOND WEIGH</strong><p>Return to the scale.</p></div>
+      <div class="step" data-step="5"><strong>05 — VALUE</strong><p>Weight difference determines material quantity.</p></div>
+      <div class="step" data-step="6"><strong>06 — COMPLETE</strong><p>Finish the transaction.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="flow" id="flow">
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow" style="color:#a9c0b0">From scrap to resource</div><h2>Nothing stops at the yard.</h2></div><p>Material moves through a clear recycling chain before returning to larger material networks.</p></div>
+  <div class="flow-track">
+    <article class="flow-card"><div class="eyebrow">01</div><h3>Collect</h3><p>Material arrives from suppliers.</p></article>
+    <article class="flow-card"><div class="eyebrow">02</div><h3>Weigh</h3><p>Quantity is recorded.</p></article>
+    <article class="flow-card"><div class="eyebrow">03</div><h3>Sort</h3><p>Material streams are separated.</p></article>
+    <article class="flow-card"><div class="eyebrow">04</div><h3>Process</h3><p>Scrap is prepared.</p></article>
+    <article class="flow-card"><div class="eyebrow">05</div><h3>Aggregate</h3><p>Volumes are consolidated.</p></article>
+    <article class="flow-card"><div class="eyebrow">06</div><h3>Recycle</h3><p>Material re-enters supply chains.</p></article>
+  </div>
+  <div class="conveyor"><div class="belt"></div><div class="scrap-item"></div><div class="scrap-item"></div><div class="scrap-item"></div><div class="scrap-item"></div><div class="scrap-item"></div></div>
+</div>
+</section>
+
+<section id="commercial">
+<div class="container commercial-grid">
+  <article class="dark-panel">
+    <div><div class="eyebrow" style="color:#bcd0c1">Commercial solutions</div><h2>Scrap isn't waste.<br>It's inventory.</h2><p>Built for organizations generating metal repeatedly.</p></div>
+    <div><div class="tags"><span>CONTRACTORS</span><span>MANUFACTURERS</span><span>SCRAP COLLECTORS</span><span>AUTO SHOPS</span><span>DEALERS</span><span>INDUSTRIAL FACILITIES</span></div><div style="margin-top:22px"><a class="btn" style="color:#fff;border-color:#8ca093" href="#">Talk to Commercial ↗</a></div></div>
+  </article>
+  <article class="bin-panel"><div><div class="eyebrow" style="color:#d1ddd4">Bins & pickup</div><h2>Bins that keep material moving.</h2><p>Scrap-metal bins, waste bins and collection solutions for qualifying commercial applications.</p><a class="btn" style="color:#fff;border-color:#fff" href="#">Request a Bin ↗</a></div></article>
+</div>
+</section>
+
+<section class="vehicle-section" id="vehicles">
+<div class="container vehicle-grid">
+  <div class="vehicle-copy">
+    <div class="eyebrow">Vehicle recycling</div><h2>Have a vehicle taking up space?</h2>
+    <p>We purchase qualifying unwanted, damaged, non-running and end-of-life vehicles. Pickup and towing may be available when vehicle and location requirements are met.</p>
+    <div class="vehicle-steps">
+      <div class="vehicle-step"><strong>01</strong><p>Tell us about the vehicle.</p></div>
+      <div class="vehicle-step"><strong>02</strong><p>Receive an offer.</p></div>
+      <div class="vehicle-step"><strong>03</strong><p>Arrange pickup/drop-off.</p></div>
+      <div class="vehicle-step"><strong>04</strong><p>Vehicle enters recycling.</p></div>
+    </div>
+    <a class="btn dark" href="#">Get a Vehicle Quote ↗</a>
+  </div>
+  <div class="vehicle-art" id="vehicleArt">
+    <div class="car"></div><div class="wheel wl"></div><div class="wheel wr"></div>
+    <span class="explode-label el1">STEEL BODY</span><span class="explode-label el2">ALUMINUM</span><span class="explode-label el3">COPPER WIRING</span><span class="explode-label el4">BATTERY / CATALYTIC</span>
+  </div>
+</div>
+</section>
+
+<section id="why-aa">
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow">Why A&A</div><h2>A serious recycling operation, built locally.</h2></div><p>One yard, multiple recycling streams and a model designed for both recurring suppliers and individual sellers.</p></div>
+  <div class="bento">
+    <article><div class="eyebrow">Since 1993</div><h3>Established in Barrie</h3><p>Decades of local recycling operation.</p></article>
+    <article><h3>Metal + Vehicles</h3><p>Multiple recycling streams under one operation.</p></article>
+    <article><h3>Commercial + Public</h3><p>Built for B2B suppliers and public sellers.</p></article>
+    <article><h3>Transparent Weighing</h3><p>Clear scale-based material handling.</p></article>
+    <article><div class="eyebrow">Logistics</div><h3>Pickup Capability</h3><p>Pickup support for qualifying material and vehicles.</p></article>
+    <article><h3>Physical Yard</h3><p>A real Barrie recycling operation.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="identifier">
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow">Material identifier</div><h2>Not sure what you have?</h2></div><p>Search common material examples. A&A does not buy spare parts or tires.</p></div>
+  <div class="searchbox"><span>⌕</span><input id="materialSearch" placeholder="Search a metal, vehicle component or recyclable material..." aria-label="Search materials"/></div>
+  <div class="results" id="searchResults">
+    <article class="result" data-name="copper wire"><div class="status"><span class="dot"></span>ACCEPTED</div><h3>Copper Wire</h3><p>Non-Ferrous</p></article>
+    <article class="result" data-name="electric motor"><div class="status"><span class="dot"></span>ACCEPTED</div><h3>Electric Motor</h3><p>Specialty</p></article>
+    <article class="result" data-name="steel beam"><div class="status"><span class="dot"></span>ACCEPTED</div><h3>Steel Beam</h3><p>Ferrous</p></article>
+  </div>
+</div>
+</section>
+
+<section class="careers" id="careers">
+<div class="container careers-grid">
+  <div class="career-image"></div>
+  <div>
+    <div class="eyebrow" style="color:#b9cdbf">Careers at A&A</div><h2>Build what gets rebuilt.</h2>
+    <p>We're building a stronger recycling operation in Barrie and creating opportunities for people who want to work in an essential, hands-on industry.</p>
+    <div class="jobgrid">
+      <div class="job"><strong>Yard Operations</strong><p>Scale, sorting, equipment and general yard roles.</p></div>
+      <div class="job"><strong>Transportation</strong><p>Commercial driving, towing and pickup teams.</p></div>
+      <div class="job"><strong>Automotive</strong><p>Vehicle processing and recycling support.</p></div>
+      <div class="job"><strong>Customer & Commercial</strong><p>Yard support, administration and commercial relationships.</p></div>
+    </div>
+    <p><strong>Interested in joining A&A?</strong> Send us your resume for future opportunities.</p>
+    <a class="btn" style="color:#fff;border-color:#8da092" href="#">Explore Careers ↗</a>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container loop-wrap">
+  <div><div class="eyebrow">Circular materials</div><h2>The best material is the material we use again.</h2><p>Old vehicles and scrap metal move through sorting and processing into reusable raw material streams.</p></div>
+  <div class="loop">
+    <div class="loop-center">RECYCLE<br>AGAIN</div>
+    <span class="loop-node n1">OLD VEHICLE</span><span class="loop-node n2">SCRAP</span><span class="loop-node n3">SORTING</span><span class="loop-node n4">PROCESSING</span><span class="loop-node n5">RAW METAL</span><span class="loop-node n6">NEW PRODUCT</span>
+  </div>
+</div>
+</section>
+
+<section id="location">
+<div class="container location-grid">
+  <div><div class="eyebrow">Barrie yard</div><h2>Your local recycling yard.</h2><p><strong>456 Tiffin Street<br>Barrie, Ontario<br>L4N 9W8<br>Canada</strong></p><p>Located in Barrie's industrial area with convenient access from Highway 400.</p><div style="display:flex;gap:9px;flex-wrap:wrap"><a class="btn dark" href="#">Directions ↗</a><a class="btn" href="#">Call ↗</a><a class="btn" href="#">Email ↗</a></div></div>
+  <div class="map"><div class="pin"></div></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+  <div class="section-head"><div><div class="eyebrow">FAQ</div><h2>Before you arrive.</h2></div><p>Quick answers for public sellers, businesses, dealers and vehicle owners.</p></div>
+  <div class="faq">
+    <div class="faq-item"><button class="faq-q">What metals does A&A buy?<span>+</span></button><div class="faq-a">A&A purchases a range of ferrous and non-ferrous scrap materials. Contact the yard for confirmation on specific material grades.</div></div>
+    <div class="faq-item"><button class="faq-q">Do you buy scrap from the public?<span>+</span></button><div class="faq-a">Yes. Members of the public can bring accepted scrap metal to the Barrie yard.</div></div>
+    <div class="faq-item"><button class="faq-q">How is scrap weighed?<span>+</span></button><div class="faq-a">A&A uses a scale-based process to determine material quantity and valuation.</div></div>
+    <div class="faq-item"><button class="faq-q">Do you provide commercial pickup?<span>+</span></button><div class="faq-a">Commercial and industrial pickup is available subject to material type, quantity and location.</div></div>
+    <div class="faq-item"><button class="faq-q">Do you buy spare parts or tires?<span>+</span></button><div class="faq-a">No. A&A does not buy spare parts or tires. The business focuses on scrap metal and qualifying end-of-life vehicles for recycling.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="final" id="contact">
+<div class="ring"></div>
+<div class="container">
+  <div class="eyebrow" style="color:#364039">A&A Autowreckers & Metals</div>
+  <h2>Metal.<br>Vehicles.<br>Bins.<br>One recycling partner.</h2>
+  <p style="max-width:680px;color:#40443f">Whether you're bringing one load or managing a recurring scrap stream, start with A&A.</p>
+  <div style="display:flex;gap:9px;flex-wrap:wrap"><a class="btn dark" href="#pricing">Get Current Pricing ↗</a><a class="btn" href="#location">Visit the Yard ↗</a><a class="btn" href="#vehicles">Sell Your Vehicle ↗</a></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+  <div class="footer-grid">
+    <div><a href="#hero" class="logo"><span class="logo-mark"></span><span>A&A Autowreckers & Metals</span></a><p style="color:#9fa7a0">Scrap metal and end-of-life vehicle recycling in Barrie, Ontario.</p></div>
+    <div class="footer-col"><strong>WHAT WE BUY</strong><a href="#">Ferrous</a><a href="#">Non-Ferrous</a><a href="#">Vehicles</a><a href="#">Batteries</a><a href="#">Catalytic Converters</a></div>
+    <div class="footer-col"><strong>SERVICES</strong><a href="#">Public Drop-Off</a><a href="#">Commercial Pickup</a><a href="#">Bin Services</a><a href="#">Vehicle Pickup</a></div>
+    <div class="footer-col"><strong>COMPANY</strong><a href="#">About</a><a href="#careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div class="footer-col"><strong>LOCATION</strong><p style="color:#c1c7c2">456 Tiffin Street<br>Barrie, ON<br>L4N 9W8</p></div>
+  </div>
+  <div class="footer-bottom"><span>© A&A Autowreckers & Metals</span><span>Privacy · Terms</span></div>
+</div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* custom cursor */
+const cursor=document.getElementById('cursor');
+window.addEventListener('mousemove',e=>gsap.to(cursor,{x:e.clientX,y:e.clientY,duration:.16,ease:'power3.out'}));
+document.querySelectorAll('.hoverable,.btn,.tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('big'));
+});
+
+/* hero metallic particle field */
+const canvas=document.getElementById('particleCanvas'),ctx=canvas.getContext('2d');
+let W,H,dpr=Math.min(window.devicePixelRatio||1,2),mouse={x:-9999,y:-9999};
+let particles=[];
+function resize(){
+ W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ particles=Array.from({length:90},()=>({
+   x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,
+   a:Math.random()*.45+.12,depth:Math.random()*1.6+.4
+ }));
+}
+resize(); window.addEventListener('resize',resize);
+window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+function loop(){
+ ctx.clearRect(0,0,W,H);
+ particles.forEach(p=>{
+   let dx=mouse.x-p.x,dy=mouse.y-p.y,dist=Math.hypot(dx,dy);
+   if(dist<140){p.vx+=dx/dist*.004;p.vy+=dy/dist*.004}
+   p.x+=p.vx*p.depth;p.y+=p.vy*p.depth;p.vx*=.994;p.vy*=.994;
+   if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+   ctx.beginPath();ctx.fillStyle=`rgba(210,217,212,${p.a})`;ctx.arc(p.x,p.y,p.r*p.depth,0,Math.PI*2);ctx.fill();
+ });
+ requestAnimationFrame(loop);
+}
+loop();
+
+
+/* realistic heavy floating metal motion */
+gsap.utils.toArray('.fragment').forEach((el,i)=>{
+  gsap.to(el,{
+    y:(i%2===0?-18:16),
+    rotation:`+=${i%2===0?5:-4}`,
+    duration:3.6+i*.35,
+    repeat:-1,
+    yoyo:true,
+    ease:'sine.inOut'
+  });
+});
+
+/* magnetic hero pieces */
+const heroArt=document.getElementById('heroArt');
+heroArt.addEventListener('mousemove',e=>{
+ const r=heroArt.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;
+ document.querySelectorAll('.fragment,.label,.metal-core').forEach((el,i)=>{
+   gsap.to(el,{x:mx*(18+(i%3)*10),y:my*(14+(i%4)*6),rotation:`+=${mx*1.5}`,duration:.45,ease:'power3.out'});
+ });
+});
+heroArt.addEventListener('mouseleave',()=>gsap.to('.fragment,.label,.metal-core',{x:0,y:0,duration:.7,ease:'power3.out'}));
+
+/* entry + mechanical reveal */
+gsap.from('.hero-copy>*',{y:35,opacity:0,duration:.9,stagger:.12,ease:'power3.out'});
+gsap.from('.hero-art',{scale:.92,opacity:0,duration:1.2,ease:'power4.out',delay:.15});
+gsap.utils.toArray('.reveal-plate').forEach(plate=>{
+ gsap.to(plate,{scaleX:0,duration:1.1,ease:'power4.inOut',scrollTrigger:{trigger:plate.parentElement,start:'top 80%'}});
+});
+gsap.utils.toArray('.service,.material,.bento article,.flow-card,.job').forEach(el=>{
+ gsap.from(el,{y:26,opacity:0,duration:.65,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+});
+
+/* material filters */
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ let f=btn.dataset.filter;
+ document.querySelectorAll('.material').forEach(card=>{
+   let show=f==='all'||card.dataset.cat.includes(f);
+   gsap.to(card,{scale:show?1:.94,opacity:show?1:0,duration:.25,onComplete:()=>card.style.display=show?'flex':'none'});
+ });
+}));
+
+/* yard truck story */
+const truck=document.getElementById('yardTruck');
+const yardTl=gsap.timeline({scrollTrigger:{trigger:'#how-it-works',start:'top 55%',end:'bottom 45%',scrub:1}});
+yardTl.to(truck,{left:'43%',duration:1})
+      .to(truck,{left:'72%',top:'33%',duration:1})
+      .to(truck,{left:'43%',top:'50%',duration:1})
+      .to(truck,{left:'86%',duration:1});
+const steps=[...document.querySelectorAll('.step')];
+ScrollTrigger.create({
+ trigger:'#how-it-works',start:'top 55%',end:'bottom 45%',scrub:true,
+ onUpdate:self=>{
+   let idx=Math.min(5,Math.floor(self.progress*6));
+   steps.forEach((s,i)=>s.classList.toggle('active',i===idx));
+ }
+});
+
+/* exploded vehicle */
+const carTl=gsap.timeline({scrollTrigger:{trigger:'#vehicles',start:'top 60%',end:'bottom 20%',scrub:1}});
+carTl.to('.wl',{x:-110,y:50,rotation:-70},0)
+     .to('.wr',{x:110,y:50,rotation:70},0)
+     .to('.car',{scaleX:.78,scaleY:.72,rotation:3},0)
+     .fromTo('.explode-label',{opacity:0,y:10},{opacity:1,y:0,stagger:.08},.1);
+
+/* loop rotation */
+gsap.to('.loop',{rotation:360,duration:50,repeat:-1,ease:'none'});
+gsap.to('.loop-node',{rotation:-360,duration:50,repeat:-1,ease:'none'});
+
+/* search */
+const search=document.getElementById('materialSearch');
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ document.querySelectorAll('#searchResults .result').forEach(r=>r.style.display=(!q||r.dataset.name.includes(q))?'block':'none');
+});
+
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
+ const item=q.parentElement;item.classList.toggle('open');q.querySelector('span').textContent=item.classList.contains('open')?'−':'+';
+}));
+</script>
+</body>
+</html>

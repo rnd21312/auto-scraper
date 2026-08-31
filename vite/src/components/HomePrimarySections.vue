@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { ArrowRight, Check, PackageCheck, Recycle } from '@lucide/vue';
 import ExpandingPanels from './ExpandingPanels.vue';
 import { useRouter } from 'vue-router';
-import { siteConfig } from '../config/siteConfig';
+import { siteConfig } from '../config/siteConfig.ts';
 
 const emit = defineEmits<{ 'open-quote': [context?: string] }>();
 const router = useRouter();

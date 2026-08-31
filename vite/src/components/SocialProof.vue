@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, Clock3, FileText, Phone, ShieldCheck, Star, X } from '@lucide/vue';
-import { siteConfig } from '../config/siteConfig';
-import type { BlogPost } from '../types';
+import { siteConfig } from '../config/siteConfig.ts';
+import type { BlogPost } from '../types.ts';
 import SmartIndustrialImage from './SmartIndustrialImage.vue';
 
 const emit = defineEmits<{ 'open-quote': [] }>();

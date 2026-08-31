@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { Building2, Car, Clock3, Mail, MapPin, Phone, UserRound } from '@lucide/vue';
 import QuoteForm from '../components/QuoteForm.vue';
-import { siteConfig } from '../config/siteConfig';
+import { siteConfig } from '../config/siteConfig.ts';
 
 const inquiry=ref<'public'|'commercial'|'vehicle'>('public');
 const inquiryContext=computed(()=>({public:'Public scrap-metal drop-off',commercial:'Commercial pickup or bin program',vehicle:'End-of-life vehicle inquiry'})[inquiry.value]);

@@ -2,8 +2,8 @@
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue';
 import { ArrowRight, Phone, Sparkles } from '@lucide/vue';
 import { animate, scroll, stagger } from 'motion';
-import { hero3dConfig } from '../config/hero3dConfig';
-import { siteConfig } from '../config/siteConfig';
+import { hero3dConfig } from '../config/hero3dConfig.ts';
+import { siteConfig } from '../config/siteConfig.ts';
 
 const Hero3DScene = defineAsyncComponent(() => import('./Hero3DScene.vue'));
 const emit = defineEmits<{ 'open-quote': [] }>();

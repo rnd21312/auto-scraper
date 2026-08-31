@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, Check, ShieldAlert } from '@lucide/vue';
-import { siteConfig } from '../config/siteConfig';
+import { siteConfig } from '../config/siteConfig.ts';
 import SmartIndustrialImage from '../components/SmartIndustrialImage.vue';
 defineEmits<{ 'open-quote':[context?:string] }>();
 const rates = [
