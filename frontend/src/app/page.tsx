@@ -18,6 +18,10 @@ import Faq from "@/components/site/Faq";
 import FinalCta from "@/components/site/FinalCta";
 import Footer from "@/components/site/Footer";
 import SiteInteractions from "@/components/site/SiteInteractions";
+import About from "@/components/site/About";
+import MetalStreams from "@/components/site/MetalStreams";
+import LoadedWeight from "@/components/site/LoadedWeight";
+import SimcoeMap from "@/components/site/SimcoeMap";
 
 export default function Home() {
   return (
@@ -28,20 +32,24 @@ export default function Home() {
         <Hero />
         <Ticker />
         <IntroServices />
+        <About />
         <CustomerTypes />
+        <MetalStreams />
+        <LoadedWeight />
         <WhatWeBuy />
         <Pricing />
-        <HowItWorks />
-        <Flow />
-        <Commercial />
-        <Vehicles />
-        <WhyAA />
+        {/* <HowItWorks /> */}
+        {/* <Flow /> */}
+        {/* <Commercial /> */}
+        {/* <Vehicles /> */}
+        {/* <WhyAA /> */}
+        <SimcoeMap />
         <MaterialIdentifier />
         <Careers />
         <CircularLoop />
         <LocationSection />
         <Faq />
-        <FinalCta />
+        {/* <FinalCta /> */}
       </main>
       <Footer />
       <SiteInteractions />
