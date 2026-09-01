@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { ArrowRight, Building2, CalendarDays, CheckCircle2, Factory, MapPin, Recycle, Scale } from '@lucide/vue';
-import { siteConfig } from '../config/siteConfig';
-defineEmits<{ 'open-quote':[] }>();
-const activeStage=ref(0);
+import AboutSection from '../components/sections/AboutSection.vue';
+import CustomerTypesSection from '../components/sections/CustomerTypesSection.vue';
+import CircularMaterialsSection from '../components/sections/CircularMaterialsSection.vue';
+import CareersSection from '../components/sections/CareersSection.vue';
+import FinalCtaSection from '../components/sections/FinalCtaSection.vue';
 </script>
 
 <template>
-  <main id="main-content" class="bg-[#F4F6F5]">
-    <section class="relative overflow-hidden bg-[#071e2a] px-4 pb-20 pt-36 text-white sm:pb-28 sm:pt-44"><div class="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#315E3D]/10 blur-3xl"/><div class="relative mx-auto max-w-7xl"><h1 class="mt-5 max-w-4xl text-4xl font-black tracking-[-.045em] sm:text-6xl">A serious Barrie recycling operation.</h1><p class="mt-5 max-w-2xl leading-7 text-white/65">A&amp;A purchases and processes scrap metal and end-of-life vehicles for industrial operators, automotive businesses, suppliers, contractors and the public.</p><div class="mt-7 flex flex-wrap gap-3"><button class="flex h-12 cursor-pointer items-center rounded-xl bg-[#315E3D] px-5 text-sm font-black text-[#071e2a] transition-colors hover:bg-[#3A6B48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="$emit('open-quote')">WORK WITH A&amp;A<ArrowRight class="ml-2 h-4 w-4"/></button><a href="tel:17053333355" class="flex h-12 items-center rounded-xl border border-white/15 bg-white/[.06] px-5 text-sm font-bold transition-colors hover:bg-white/10">705-333-3355</a></div></div></section>
-
-    <section class="px-4 py-16 sm:py-20"><div class="mx-auto grid max-w-7xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"><article class="rounded-[26px] bg-[#0D2935] p-7 text-white md:col-span-2 lg:row-span-2"><Factory class="h-8 w-8 text-[#A9B4AD]"/><h2 class="mt-3 text-3xl font-black">456 Tiffin Street, Barrie</h2><p class="mt-4 max-w-xl leading-7 text-white/60">A controlled receiving, weighing, sorting and processing operation serving Barrie and Simcoe County.</p><div class="mt-8 flex items-center gap-2 border-t border-white/10 pt-5 text-xs font-bold text-white/70"><MapPin class="h-4 w-4 text-[#A9B4AD]"/>Mon–Fri 8–5 · Sat 8–1</div></article><article class="rounded-[26px] border border-[#0D2935]/[.07] bg-white p-6"><CalendarDays class="h-6 w-6 text-[#78837D]"/><strong class="mt-8 block text-4xl font-black text-[#0D2935]">1993</strong><p class="mt-2 text-sm text-[#51636B]">Established in Barrie</p></article><article class="rounded-[26px] border border-[#0D2935]/[.07] bg-[#E3EADC] p-6"><Scale class="h-6 w-6 text-[#78837D]"/><strong class="mt-8 block text-4xl font-black text-[#0D2935]">2×</strong><p class="mt-2 text-sm text-[#51636B]">Loaded and empty scale weights</p></article><article class="rounded-[26px] border border-[#0D2935]/[.07] bg-[#DCE3E5] p-6"><Building2 class="h-6 w-6 text-[#78837D]"/><strong class="mt-8 block text-4xl font-black text-[#0D2935]">14–40 ft</strong><p class="mt-2 text-sm text-[#51636B]">Available bin sizes</p></article><article class="rounded-[26px] border border-[#0D2935]/[.07] bg-white p-6"><Recycle class="h-6 w-6 text-[#78837D]"/><strong class="mt-8 block text-2xl font-black text-[#0D2935]">Metal first</strong><p class="mt-2 text-sm text-[#51636B]">Vehicles as a supporting stream</p></article></div></section>
-
-    <section class="border-y border-[#0D2935]/10 bg-white px-4 py-16 sm:py-20"><div class="mx-auto max-w-7xl"><div class="max-w-3xl"><h2 class="mt-3 text-3xl font-black text-[#0D2935] sm:text-4xl">Follow material through the yard</h2></div><div class="mt-9 grid gap-6 lg:grid-cols-[.7fr_1.3fr]"><div class="space-y-2" role="tablist" aria-label="Recycling stages"><button v-for="(stage,index) in siteConfig.recyclingSteps" :key="stage.step" class="flex min-h-14 w-full cursor-pointer items-center rounded-xl border px-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E3D]" :class="activeStage===index?'border-[#0D2935] bg-[#0D2935] text-white':'border-[#0D2935]/10 bg-[#F7F9F8] hover:border-[#315E3D]/40'" role="tab" :aria-selected="activeStage===index" @click="activeStage=index"><span class="mr-3 text-xs font-black text-[#A9B4AD]">0{{stage.step}}</span><strong class="text-sm">{{stage.title}}</strong></button></div><article class="flex min-h-80 flex-col rounded-[28px] border border-[#0D2935]/[.07] bg-[#E8EEE9] p-7 sm:p-9"><Recycle class="h-8 w-8 text-[#78837D]"/><span class="mt-auto text-xs text-[#78837D]">Stage {{siteConfig.recyclingSteps[activeStage].step}}</span><h3 class="mt-3 text-3xl font-black text-[#0D2935]">{{siteConfig.recyclingSteps[activeStage].title}}</h3><p class="mt-4 max-w-2xl leading-7 text-[#51636B]">{{siteConfig.recyclingSteps[activeStage].desc}}</p><div class="mt-6 flex items-center text-xs font-black text-[#78837D]"><CheckCircle2 class="mr-2 h-4 w-4"/>{{siteConfig.recyclingSteps[activeStage].badge}}</div></article></div></div></section>
-
-    <section class="px-4 py-16"><div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 rounded-[28px] bg-[#0D2935] p-7 text-white sm:flex-row sm:items-center sm:p-9"><div class="flex gap-4"><Recycle class="h-9 w-9 shrink-0 text-[#A9B4AD]"/><div><h2 class="text-2xl font-black">Local material, larger recycling networks.</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-white/60">Purchased material is aggregated and prepared for established downstream recycling networks.</p></div></div><button class="flex h-12 shrink-0 cursor-pointer items-center rounded-xl bg-[#315E3D] px-5 text-sm font-black text-[#071e2a] transition-colors hover:bg-[#3A6B48]" @click="$emit('open-quote')">START A RELATIONSHIP<ArrowRight class="ml-2 h-4 w-4"/></button></div></section>
+  <main id="main-content">
+    <h1 class="sr-only">About A&A Autowreckers & Metals</h1>
+    <AboutSection />
+    <CustomerTypesSection />
+    <CircularMaterialsSection />
+    <CareersSection />
+    <FinalCtaSection />
   </main>
 </template>

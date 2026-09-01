@@ -1,0 +1,24 @@
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.intro-flame{--flame-rgb:247,153,56;position:relative;display:block;isolation:isolate}
+.intro-flame.flame-blue{--flame-rgb:71,143,255}
+.intro-flame:before,.intro-flame:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.intro-flame:before{left:10%;right:10%;bottom:-13px;height:66px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--flame-rgb),.38),rgba(var(--flame-rgb),.12) 42%,transparent 72%);filter:blur(13px);animation:flame-breathe 2.8s ease-in-out infinite alternate}
+.intro-flame:after{left:17%;right:17%;bottom:-5px;height:48px;background:conic-gradient(from 210deg at 50% 100%,transparent 0 16%,rgba(var(--flame-rgb),.26) 20%,transparent 27% 39%,rgba(var(--flame-rgb),.2) 44%,transparent 51% 65%,rgba(var(--flame-rgb),.24) 70%,transparent 77%);filter:blur(8px);transform-origin:50% 100%;animation:flame-flicker 1.6s ease-in-out infinite alternate}
+.service{position:relative;z-index:1;min-height:390px;border-radius:22px;padding:20px;background:#fff;border:1px solid var(--line-dark);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s ease}
+.service:hover{transform:translateY(-8px)}
+.service:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-70px;bottom:-80px;background:radial-gradient(circle,#b9c8bd,transparent 65%);transition:transform .4s ease;pointer-events:none}
+.service:hover:after{transform:scale(1.4)}
+.service.dark{background:#151916;color:#fff}.service.dark p{color:#b8c0ba}
+.service.green{background:#274b37;color:#fff}.service.green p{color:#c8d5cc}
+.service .idx{display:inline-block;font-size:.68rem;letter-spacing:.15em}
+.service h3{position:relative;z-index:1;margin-bottom:14px}
+.service p{position:relative;z-index:1;margin-bottom:0}
+.service a{position:relative;z-index:1;width:max-content;font-weight:800}
+.service-shine{position:absolute;z-index:2;inset:-60% -30%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-140%);pointer-events:none;mix-blend-mode:overlay}
+
+@keyframes flame-breathe{to{opacity:.72;transform:translateY(-4px) scaleX(1.08)}}
+@keyframes flame-flicker{0%{opacity:.6;transform:scaleX(.92) scaleY(.88) skewX(-3deg)}100%{opacity:1;transform:scaleX(1.06) scaleY(1.1) skewX(3deg)}}
+
+@media(max-width:1000px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.services-grid{grid-template-columns:1fr}.service{min-height:330px}}
+@media(prefers-reduced-motion:reduce){.intro-flame:before,.intro-flame:after{animation:none}.service:hover{transform:none}}
