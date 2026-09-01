@@ -154,7 +154,10 @@ export default function SiteInteractions() {
         });
       });
 
-      gsap.utils.toArray<HTMLElement>(".service,.material,.bento article,.flow-card,.job").forEach((el) => {
+      // .service cards get their own richer entrance + hover treatment
+      // inside IntroServices.tsx, so they're excluded here to avoid two
+      // competing GSAP tweens fighting over the same elements.
+      gsap.utils.toArray<HTMLElement>(".material,.bento article,.flow-card,.job").forEach((el) => {
         gsap.from(el, {
           y: 26,
           opacity: 0,

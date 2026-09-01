@@ -1,5 +1,5 @@
 export const siteInfo = {
-  name: "A&A Autowreckers & Metals",
+  name: "A&A Metals",
   shortName: "A&A",
   tagline: "Barrie, Ontario · Est. 1993",
   description:
@@ -15,6 +15,7 @@ export const siteInfo = {
     phoneDisplay: "(705) 333-3355",
     phoneRaw: "17053333355",
     email: "info@barrieautowreckers.ca",
+    hours: "Mon–Fri 8–5 · Sat 8–1",
   },
 };
 
@@ -234,26 +235,40 @@ export const loopNodes = [
   { cls: "n6", label: "NEW PRODUCT" },
 ];
 
-export const faqItems = [
+export type FaqCategory = "all" | "general" | "pricing" | "commercial";
+
+export const faqCategories: { label: string; value: FaqCategory }[] = [
+  { label: "All", value: "all" },
+  { label: "General", value: "general" },
+  { label: "Pricing & Weighing", value: "pricing" },
+  { label: "Commercial", value: "commercial" },
+];
+
+export const faqItems: { q: string; a: string; category: Exclude<FaqCategory, "all"> }[] = [
   {
     q: "What metals does A&A buy?",
     a: "A&A purchases a range of ferrous and non-ferrous scrap materials. Contact the yard for confirmation on specific material grades.",
+    category: "general",
   },
   {
     q: "Do you buy scrap from the public?",
     a: "Yes. Members of the public can bring accepted scrap metal to the Barrie yard.",
+    category: "general",
   },
   {
     q: "How is scrap weighed?",
     a: "A&A uses a scale-based process to determine material quantity and valuation.",
+    category: "pricing",
   },
   {
     q: "Do you provide commercial pickup?",
     a: "Commercial and industrial pickup is available subject to material type, quantity and location.",
+    category: "commercial",
   },
   {
     q: "Do you buy spare parts or tires?",
     a: "No. A&A does not buy spare parts or tires. The business focuses on scrap metal and qualifying end-of-life vehicles for recycling.",
+    category: "general",
   },
 ];
 
@@ -268,40 +283,48 @@ export const finalCtaContent = {
   ],
 };
 
-export const footerColumns = [
-  {
-    heading: "WHAT WE BUY",
-    links: [
-      { label: "Ferrous", href: "#" },
-      { label: "Non-Ferrous", href: "#" },
-      { label: "Vehicles", href: "#" },
-      { label: "Batteries", href: "#" },
-      { label: "Catalytic Converters", href: "#" },
-    ],
-  },
-  {
-    heading: "SERVICES",
-    links: [
-      { label: "Public Drop-Off", href: "#" },
-      { label: "Commercial Pickup", href: "#" },
-      { label: "Bin Services", href: "#" },
-      { label: "Vehicle Pickup", href: "#" },
-    ],
-  },
-  {
-    heading: "COMPANY",
-    links: [
-      { label: "About", href: "#" },
-      { label: "Careers", href: "#careers" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Contact", href: "#contact" },
-    ],
-  },
+export const footerCta = {
+  heading: "Have metal ready to move?",
+  description: "Tell the yard what you have. We'll help confirm drop-off, pickup, bins or a recurring account.",
+  ctaLabel: "Request Service",
+};
+
+export const footerStatus = [
+  { label: "Barrie yard active", live: true },
+  { value: "2×", label: "transparent scale weights" },
+  { value: "14–40 ft", label: "bin programs" },
+  { value: "1993", label: "established locally" },
+];
+
+export const footerServiceLinks = [
+  { label: "Public Scrap Drop-Off", href: "#hero" },
+  { label: "Commercial Scrap Pickup", href: "#hero" },
+  { label: "Industrial Scrap Pickup", href: "#hero" },
+  { label: "Scrap-Metal Bins", href: "#hero" },
+  { label: "Vehicle Pickup", href: "#hero" },
+];
+
+export const footerPageLinks = [
+  { label: "Pricing", href: "#pricing" },
+  { label: "What We Buy", href: "#what-we-buy" },
+  { label: "Commercial", href: "#commercial" },
+  { label: "Vehicles", href: "#vehicles" },
+  { label: "Service Areas", href: "#service-areas" },
+  { label: "About A&A", href: "#about" },
+  { label: "Contact", href: "#location" },
+];
+
+export const footerBadges = [
+  { icon: "recycle" as const, label: "Metal first" },
+  { icon: "check" as const, label: "Physical yard" },
 ];
 
 export const footerBottom = {
-  copyright: "© A&A Autowreckers & Metals",
-  legal: "Privacy · Terms",
+  lines: [
+    "© 2026 A&A Autowreckers & Metals",
+    "Scrap metal · Commercial service · Vehicle recycling",
+    "Barrie & Simcoe County",
+  ],
 };
 
 export const locationActions = [

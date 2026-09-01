@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { aboutSection } from "@/data/data";
 import { SiteButton } from "./SiteButton";
 
@@ -10,39 +9,74 @@ export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
   const statRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
+  // Counting is driven by IntersectionObserver rather than GSAP's
+  // ScrollTrigger: ScrollTrigger caches the trigger element's position on
+  // mount, and this section's height shifts as images/fonts finish loading
+  // (and again on window resize), which threw its cached start point off
+  // and made the count-up fire early, late, or not at all. A plain
+  // IntersectionObserver re-checks visibility on every frame the browser
+  // already recomputes anyway, so it stays correct regardless of layout
+  // shifts. Unlike a one-shot version, this replays on every entry: each
+  // time the section crosses the threshold the running tweens are killed,
+  // every value is snapped back to 0, and the count-up starts over.
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const section = sectionRef.current;
     if (!section) return;
 
-    const ctx = gsap.context(() => {
+    const formatStatValue = (value: number, stat: (typeof aboutSection.stats)[number]) => {
+      const formattedValue = Math.round(value);
+      const unitText = stat.unit ? ` ${stat.unit}` : "";
+
+      if (stat.suffix === "+") {
+        return `+ ${formattedValue}${unitText}`;
+      }
+
+      return `${formattedValue}${stat.suffix}${unitText}`;
+    };
+
+    let tweens: gsap.core.Tween[] = [];
+
+    const playCount = () => {
+      tweens.forEach((tween) => tween.kill());
+      tweens = [];
+
       statRefs.current.forEach((el, index) => {
         if (!el) return;
         const stat = aboutSection.stats[index];
         const counter = { value: 0 };
-        gsap.to(counter, {
-          value: stat.target,
-          duration: 1.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-            once: true,
-          },
-          onUpdate: () => {
-            el.textContent = `${Math.round(counter.value)}${stat.suffix}${stat.unit ? ` ${stat.unit}` : ""}`;
-          },
-        });
+        el.textContent = formatStatValue(0, stat);
+        tweens.push(
+          gsap.to(counter, {
+            value: stat.target,
+            duration: 1.6,
+            ease: "power2.out",
+            onUpdate: () => {
+              el.textContent = formatStatValue(counter.value, stat);
+            },
+          })
+        );
       });
-    }, section);
+    };
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) playCount();
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      tweens.forEach((tween) => tween.kill());
+    };
   }, []);
 
   return (
     <section id="about" ref={sectionRef}>
       <div className="container about-grid">
-        <div>
+        <div className="about-primary">
           <div className="about-photo">
             <img src={aboutSection.image} alt={aboutSection.imageAlt} />
             <div className="about-badge">
@@ -54,43 +88,43 @@ export default function About() {
             </div>
           </div>
 
-          <div className="about-stats">
-            {aboutSection.stats.map((stat, index) => (
-              <article className="about-stat" key={stat.label}>
-                <span
-                  className="about-stat-value"
-                  ref={(el) => {
-                    statRefs.current[index] = el;
-                  }}
-                >
-                  0{stat.suffix}
-                  {stat.unit ? ` ${stat.unit}` : ""}
+          <div className="about-copy">
+            <div className="eyebrow">{aboutSection.eyebrow}</div>
+            <h2>
+              {aboutSection.headingLines.map((line) => (
+                <span key={line} style={{ display: "block" }}>
+                  {line}
                 </span>
-                <span className="about-stat-label">{stat.label}</span>
-              </article>
+              ))}
+            </h2>
+            {aboutSection.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
+            <div className="actions">
+              {aboutSection.actions.map((action) => (
+                <SiteButton href={action.href} variant={action.variant} key={action.label}>
+                  {action.label}
+                </SiteButton>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="about-copy">
-          <div className="eyebrow">{aboutSection.eyebrow}</div>
-          <h2>
-            {aboutSection.headingLines.map((line) => (
-              <span key={line} style={{ display: "block" }}>
-                {line}
+        <div className="about-stats">
+          {aboutSection.stats.map((stat, index) => (
+            <article className="about-stat" key={stat.label}>
+              <span
+                className="about-stat-value"
+                ref={(el) => {
+                  statRefs.current[index] = el;
+                }}
+              >
+                0{stat.suffix}
+                {stat.unit ? ` ${stat.unit}` : ""}
               </span>
-            ))}
-          </h2>
-          {aboutSection.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+              <span className="about-stat-label">{stat.label}</span>
+            </article>
           ))}
-          <div className="actions">
-            {aboutSection.actions.map((action) => (
-              <SiteButton href={action.href} variant={action.variant} key={action.label}>
-                {action.label}
-              </SiteButton>
-            ))}
-          </div>
         </div>
       </div>
     </section>

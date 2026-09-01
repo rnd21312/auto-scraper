@@ -35,18 +35,18 @@ export default function Home() {
         <About />
         <CustomerTypes />
         <MetalStreams />
+        <Flow />
         <LoadedWeight />
-        <WhatWeBuy />
-        <Pricing />
+        {/* <WhatWeBuy /> */}
+        <SimcoeMap />
         {/* <HowItWorks /> */}
-        {/* <Flow /> */}
         {/* <Commercial /> */}
         {/* <Vehicles /> */}
         {/* <WhyAA /> */}
-        <SimcoeMap />
-        <MaterialIdentifier />
-        <Careers />
         <CircularLoop />
+        {/* <MaterialIdentifier /> */}
+        <Pricing />
+        <Careers />
         <LocationSection />
         <Faq />
         {/* <FinalCta /> */}

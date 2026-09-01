@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Car,
   Check,
   CheckCircle2,
-  ChevronDown,
   DollarSign,
   Flame,
   MapPin,
@@ -22,7 +23,6 @@ import {
   type ProcessIconKey,
 } from "@/data/data";
 import { SiteButton } from "./SiteButton";
-import { cn } from "@/lib/utils";
 
 const ICONS: Record<ProcessIconKey, LucideIcon> = {
   scale: Scale,
@@ -35,16 +35,49 @@ const ICONS: Record<ProcessIconKey, LucideIcon> = {
   map: MapPin,
 };
 
-/**
- * Four content blocks ported from the reference design: the loaded-
- * weight process cards, the value-factors grid, an expandable
- * "local scrap to recycling networks" list, and a before/after
- * accepted-materials comparison. Built on the site's own element
- * styles and tokens (see the CSS note above `.process-grid`) rather
- * than the reference's separate one-off Tailwind palette.
- */
+
 export default function LoadedWeight() {
-  const [openStep, setOpenStep] = useState<number | null>(null);
+  const roadmapRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  // Ties the roadmap's connecting line to scroll position: the line fills
+  // top-to-bottom as the section scrolls through the viewport (scrub, not
+  // a one-shot play), and each step's dot lights up once the fill passes it.
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const roadmap = roadmapRef.current;
+    const progress = progressRef.current;
+    if (!roadmap || !progress) return;
+
+    const ctx = gsap.context(() => {
+      const tween = gsap.fromTo(
+        progress,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: roadmap,
+            start: "top 75%",
+            end: "bottom 60%",
+            scrub: 0.4,
+            onUpdate: (self) => {
+              const steps = stepRefs.current;
+              steps.forEach((step, index) => {
+                if (!step) return;
+                const stepPoint = (index + 1) / steps.length;
+                step.classList.toggle("is-lit", self.progress >= stepPoint - 0.08);
+              });
+            },
+          },
+        }
+      );
+      return () => tween.scrollTrigger?.kill();
+    }, roadmap);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <>
@@ -107,51 +140,39 @@ export default function LoadedWeight() {
             })}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section id="recycling">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{recyclingNetworkSection.eyebrow}</div>
-              <h2>{recyclingNetworkSection.heading}</h2>
-            </div>
+        <div className="container road">
+          <div className="roadintro">
+            <div className="eyebrow">{recyclingNetworkSection.eyebrow}</div>
+            <h2>{recyclingNetworkSection.heading}</h2>
             <p>{recyclingNetworkSection.description}</p>
+            <SiteButton href="#hero" variant="green">
+              {recyclingNetworkSection.cta}
+            </SiteButton>
           </div>
 
-          <div className="recycling-list">
-            {recyclingNetworkSection.steps.map((step) => {
-              const isOpen = openStep === step.step;
-              const panelId = `recycling-panel-${step.step}`;
-              return (
-                <div className="recycling-row" key={step.step}>
-                  <button
-                    type="button"
-                    className="recycling-trigger"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenStep(isOpen ? null : step.step)}
-                  >
-                    <span className="recycling-num">{String(step.step).padStart(2, "0")}</span>
-                    <span className="recycling-title">{step.title}</span>
-                    <span className="recycling-badge">{step.badge}</span>
-                    <ChevronDown size={18} className={cn("recycling-chevron", isOpen && "open")} />
-                  </button>
-                  <div className={cn("drawer-panel", isOpen && "is-open")} id={panelId}>
-                    <div>
-                      <p>{step.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="roadmap" ref={roadmapRef}>
+            <span className="roadmap-progress" ref={progressRef} />
+            {recyclingNetworkSection.steps.map((step, index) => (
+              <div
+                className="road-step"
+                key={step.step}
+                ref={(el) => {
+                  stepRefs.current[index] = el;
+                }}
+              >
+                <span className="road-kicker">
+                  {String(step.step).padStart(2, "0")} / {step.badge.toUpperCase()}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
           </div>
-
-          <SiteButton href="#hero" variant="green" className="mt-6">
-            {recyclingNetworkSection.cta}
-          </SiteButton>
         </div>
-      </section> */}
+      </section>
 
       <section id="before-after">
         <div className="container">
